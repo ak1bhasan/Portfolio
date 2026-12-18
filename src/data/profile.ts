@@ -9,7 +9,7 @@ export const profile: Profile = {
   location: 'Sylhet, Bangladesh',
   // Centralized Google Drive PDF sharing link for the Resume section.
   // Update resumeUrl here if you upload a new file to Google Drive.
-  resumeUrl: 'https://drive.google.com/file/d/1c7S_pw60x48_xKdn7d5FjMUa79HVKbvh/view?usp=drivesdk',
+  resumeUrl: 'https://drive.google.com/file/d/18mKZG5b83z3uGYu4APhuhLCU6SV640PX/view?usp=drivesdk',
   resumeIsPlaceholder: false,
   avatarUrl: '/images/profile/akib-portrait.webp',
 }

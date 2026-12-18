@@ -11,9 +11,10 @@ Built as a fast, zero-backend static single-page application using **React 19**,
 ## Sections and Features
 
 - **Hero and Mathematical Surface Canvas**: Full-bleed hero with a continuously animated 2D canvas wireframe (`src/components/ui/SurfaceCanvas.tsx`) that automatically pauses when scrolled out of view, when the browser tab is hidden, or during active scroll bursts, and resumes smoothly from its exact phase.
-- **Selected Projects**: Filterable showcase (**All**, **AI & ML**, **Software**, **Algorithms**) with a shared sliding underline indicator, FLIP card transitions, and an accessible full-size image lightbox (`src/components/ui/ImageLightbox.tsx`).
-- **Research**: Overview of ongoing computer vision work on wheat leaf disease classification at DeepNet Lab, paired with a conceptual pipeline diagram (`public/images/wheat-pipeline.svg`).
-- **About, Education, Skills, and Honors**: Structured academic timeline, technical skill groups, workshop/scholarship highlights, and competitive programming profiles (Codeforces, AtCoder, CodeChef, LeetCode).
+- **Selected Projects & Case Studies**: Three-tier showcase featuring full-width alternating previews for **ZenFlow** and **CompileCraft** with dedicated case study pages (`/projects/zenflow`, `/projects/compilecraft`), a 2x2 grid for AI & ML projects, an expandable **More projects** accordion, smooth sliding filters, FLIP card transitions, and an accessible image lightbox (`src/components/ui/ImageLightbox.tsx`).
+- **Research & Experiments**: Overview of ongoing undergraduate computer vision research on wheat plant disease classification at [DeepNet Lab](https://deepnetlab.com/), linked to a dedicated research overview page (`/research/wheat-disease-classification`) with a responsive SVG methodology diagram and official researcher profile links.
+- **Light, Dark, and System Themes**: Semantic CSS variable theme system (`src/hooks/useTheme.ts`) with a navbar sun/moon toggle, `localStorage` persistence, live `prefers-color-scheme` support, and a synchronous anti-flash boot script in `index.html`.
+- **About, Education, Skills, and Honors**: Structured academic timeline, categorized technical skills, honors and expandable workshops/training records, and competitive programming profiles (Codeforces, AtCoder, CodeChef, LeetCode).
 - **Resume Section and LaTeX Source**: Dedicated `#resume` section linked to a centralized Google Drive PDF URL in `src/data/profile.ts`, alongside the one-page LaTeX resume source in `resume/akib-resume.tex`.
 - **Zero-Backend Contact Form**: Three-field inquiry form (**Name**, **Email**, **Message**) that validates required fields client-side (rejecting whitespace-only input while preserving any non-empty contact input), opens a prefilled **Gmail compose** tab, provides a **Use email app** (`mailto:`) fallback, and offers a one-click copy fallback for long messages.
 - **Navigation and Motion**: Sticky header with active-section tracking, shared sliding indicator (`src/hooks/useSlidingIndicator.ts`), smooth anchored scrolling (`src/lib/smoothScroll.ts`), one-time scroll reveals (`src/hooks/useReveal.ts`), full keyboard support, and `prefers-reduced-motion` awareness.
@@ -48,19 +49,21 @@ Portfolio/
 │   └── test-contact.mjs      # Unit tests for contact validation & compose URLs
 ├── src/
 │   ├── components/
-│   │   ├── layout/           # Navbar and Footer
-│   │   ├── sections/         # Page sections (Hero, Projects, Research, About, Resume, Contact, etc.)
-│   │   └── ui/               # Reusable UI and media primitives (SurfaceCanvas, ImageLightbox, Links, etc.)
-│   ├── data/                 # Typed portfolio content (profile, projects, education, etc.)
-│   ├── hooks/                # Custom React hooks (useReveal, useSlidingIndicator)
-│   ├── lib/                  # Pure utilities (contactValidation, smoothScroll)
-│   ├── styles/               # Section-specific stylesheets
+│   │   ├── layout/           # Navbar (with theme toggle) and Footer
+│   │   ├── pages/            # Dedicated CaseStudyPage and ResearchOverviewPage
+│   │   ├── sections/         # Homepage sections (Hero, Projects, Research, About, Resume, Contact, etc.)
+│   │   └── ui/               # Reusable UI and diagrams (SurfaceCanvas, FeaturedProjectShowcase, ResearchPipelineDiagram, ImageLightbox, etc.)
+│   ├── data/                 # Typed portfolio, case study, and research content
+│   ├── hooks/                # Custom React hooks (useTheme, useReveal, useSlidingIndicator)
+│   ├── lib/                  # Client router, contact validation, and smooth scrolling
+│   ├── styles/               # Section and page stylesheets
 │   ├── types/                # Shared TypeScript interfaces
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
 ├── index.html
 ├── package.json
+├── vercel.json               # SPA rewrites for /projects/* and /research/*
 └── vite.config.ts            # Includes production resume placeholder safeguard
 ```
 

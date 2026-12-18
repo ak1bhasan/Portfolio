@@ -1,6 +1,6 @@
 \documentclass[9.5pt,a4paper]{article}
 
-\usepackage[top=0.38in,bottom=0.38in,left=0.50in,right=0.50in]{geometry}
+\usepackage[top=0.36in,bottom=0.36in,left=0.50in,right=0.50in]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -18,13 +18,13 @@
 % Restrained academic palette (prints cleanly in grayscale)
 \definecolor{ink}{HTML}{141414}
 \definecolor{muted}{HTML}{4A524E}
-\definecolor{accent}{HTML}{0B4036}
+\definecolor{accent}{HTML}{0B5745}
 \definecolor{rulegray}{HTML}{C6D0CA}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\renewcommand{\baselinestretch}{1.03}
+\renewcommand{\baselinestretch}{1.02}
 \color{ink}
 
 % Clean uppercase section heading with thin academic rule
@@ -34,13 +34,13 @@
   {0pt}
   {\MakeUppercase}
   [\vspace{1pt}{\color{rulegray}\titlerule[0.5pt]}]
-\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\section}{0pt}{5.5pt}{2.8pt}
 
 % Compact, readable bullet list
 \setlist[itemize]{
   leftmargin=1.1em,
-  topsep=1.2pt,
-  itemsep=1pt,
+  topsep=1pt,
+  itemsep=0.8pt,
   parsep=0pt,
   label=\textbullet
 }
@@ -68,6 +68,7 @@
   {\footnotesize
     Sylhet, Bangladesh \sep
     \href{mailto:akibhasan011@gmail.com}{\color{ink}akibhasan011@gmail.com}\\[1.5pt]
+    \linkitem{https://ak1bhasan.vercel.app}{ak1bhasan.vercel.app} \sep
     \linkitem{https://github.com/ak1bhasan}{github.com/ak1bhasan} \sep
     \linkitem{https://www.linkedin.com/in/ak1bhasan/}{linkedin.com/in/ak1bhasan}
   }
@@ -86,53 +87,53 @@
 \section{Education}
 \entryhead{\href{https://metrouni.edu.bd/}{\color{ink}Metropolitan University}}{Sylhet, Bangladesh}{B.Sc.\ in Computer Science and Engineering}{Jul 2023 -- Jul 2027 (expected)}
 
-\vspace{2.5pt}
+\vspace{2pt}
 \entryhead{\href{https://www.scholarshomesylhet.edu.bd/}{\color{ink}Scholarshome, Shahi Eidgah}}{Sylhet, Bangladesh}{Higher Secondary Certificate (HSC)}{2020 -- 2022}
 
-\vspace{2.5pt}
+\vspace{2pt}
 \entryhead{Habiganj Govt.\ High School}{Habiganj, Bangladesh}{Secondary School Certificate (SSC)}{2012 -- 2020}
 
 % ==================== RESEARCH EXPERIENCE ====================
 \section{Research Experience}
-\entryhead{Undergraduate Research Assistant}{Aug 2026 -- Present}{DeepNet Lab}{Sylhet, Bangladesh}
+\entryhead{Undergraduate Research Assistant}{Aug 2026 -- Present}{\href{https://deepnetlab.com/}{\color{ink}DeepNet Lab} \sep \linkitem{https://deepnetlab.com/team/6852afd2-099e-435b-b76f-7e834449b22f}{Researcher Profile} \sep \linkitem{https://ak1bhasan.vercel.app/research/wheat-disease-classification}{Overview}}{Sylhet, Bangladesh}
 \begin{itemize}
-  \item Assist with machine learning and deep learning research in experimental design, model evaluation, and computer vision.
-  \item Ongoing study on wheat plant disease classification with convolutional neural networks, investigating whether models learn genuine visual lesion cues on leaves or rely on background shortcuts.
+  \item Ongoing computer vision study on wheat plant disease classification comparing ConvNeXt, EfficientNet, and DenseNet families, model fusion, computational efficiency, and whether models rely on leaf lesions or background cues.
+  \item Completed initial dataset preparation, baseline training, comparative evaluation, and initial fusion experiments; currently conducting efficiency analysis and architecture refinement.
 \end{itemize}
 
 % ==================== SELECTED PROJECTS ====================
 \section{Selected Projects}
 
-\projhead{ZenFlow}{Next.js, TypeScript, Django REST Framework, PostgreSQL}{\linkitem{https://github.com/ak1bhasan/ZenFlow}{GitHub} \sep \linkitem{https://zenflowbd.vercel.app/}{Live}}
+\projhead{ZenFlow}{Next.js, TypeScript, Django REST Framework, PostgreSQL}{\linkitem{https://ak1bhasan.vercel.app/projects/zenflow}{Case Study} \sep \linkitem{https://github.com/ak1bhasan/ZenFlow}{GitHub} \sep \linkitem{https://zenflowbd.vercel.app/}{Live}}
 \begin{itemize}
-  \item Built Django REST Framework backend features for a team student calendar, task list, and multi-currency expense tracker; collaborated on monthly category budgets, filtered ledgers, and spending charts.
+  \item Contributed Django REST Framework backend features for a team productivity and finance platform: analytics aggregation, scheduled reminders, httpOnly JWT proxy auth, budget alerts, and PostgreSQL CI.
 \end{itemize}
 
-\vspace{2pt}
-\projhead{CompileCraft}{C, Flex, Bison, Electron, TypeScript}{\linkitem{https://github.com/ak1bhasan/CompileCraft}{GitHub}}
+\vspace{1.8pt}
+\projhead{CompileCraft}{C, Flex, Bison, Electron, TypeScript}{\linkitem{https://ak1bhasan.vercel.app/projects/compilecraft}{Case Study} \sep \linkitem{https://github.com/ak1bhasan/CompileCraft}{GitHub}}
 \begin{itemize}
-  \item Built an educational compiler for subsets of C, C++, and Java covering lexing, parsing, and three-address code generation, paired with an Electron editor to inspect syntax trees and step through a custom virtual machine.
+  \item Educational multi-language compiler for C, C++, and Java subsets with conflict-free Flex/Bison front ends, shared AST, six-rule semantic analysis, three-address code VM, and an Electron/Monaco IDE for stage inspection.
 \end{itemize}
 
-\vspace{2pt}
+\vspace{1.8pt}
 \projhead{Amazon Review Sentiment Analysis}{Python, TensorFlow, Keras, scikit-learn}{\linkitem{https://github.com/ak1bhasan/amazon-review-sentiment-analysis}{GitHub}}
 \begin{itemize}
-  \item Benchmarked Simple RNN, LSTM, and GRU on 50,000 Amazon reviews using validation splits and held-out testing; sequence padding masking raised accuracy to 90.18\% (GRU), ahead of LSTM (88.86\%) and RNN (81.56\%).
+  \item Benchmarked Simple RNN, LSTM, and GRU on 50,000 Amazon reviews using validation splits and held-out testing; sequence padding masking raised test accuracy to 90.18\% (GRU), ahead of LSTM (88.86\%) and RNN (81.56\%).
 \end{itemize}
 
-\vspace{2pt}
+\vspace{1.8pt}
 \projhead{AI Study Assistant \& AI Code Debugger}{Python, Streamlit, Gemini API, gTTS, Pillow}{\linkitem{https://github.com/ak1bhasan/AI_Study_Assistant}{Study} \sep \linkitem{https://github.com/ak1bhasan/AI_Code_Debugger_App}{Debugger}}
 \begin{itemize}
-  \item Built two Streamlit tools using the Gemini API: one converting course photos into structured notes, quizzes, and spoken audio (\linkitem{https://ai-studyassistant.streamlit.app/}{Live}), and another reading error screenshots for step-by-step hints or fixes (\linkitem{https://aidebug.streamlit.app/}{Live}).
+  \item Two Streamlit tools built with Gemini AI: one converting lecture photos into structured notes, quizzes, and spoken audio (\linkitem{https://ai-studyassistant.streamlit.app/}{Live}), and another analyzing error screenshots for hints and step-by-step fixes (\linkitem{https://aidebug.streamlit.app/}{Live}).
 \end{itemize}
 
-\vspace{2pt}
+\vspace{1.8pt}
 \projhead{ShopNow \& Movie Recommender System}{Python, Flask, MySQL, SQLAlchemy, scikit-learn, NLTK}{\linkitem{https://github.com/ak1bhasan/ShopNow}{ShopNow} \sep \linkitem{https://github.com/ak1bhasan/Movie-Recommender-System}{Movies}}
 \begin{itemize}
-  \item Built a Flask storefront with customer/admin roles, persistent carts, simulated checkout, and inventory tracking, alongside a cosine-similarity movie recommender deployed on Streamlit.
+  \item Flask storefront with customer/admin roles, persistent carts, simulated checkout, and inventory tracking, alongside a cosine-similarity movie recommender deployed on Streamlit.
 \end{itemize}
 
-\vspace{2pt}
+\vspace{1.8pt}
 \projhead{Algorithm \& 0/1 Knapsack Visualizers}{Java, Swing, AWT, C++}{\linkitem{https://github.com/ak1bhasan/Algorithm-Visualizer}{Algorithms} \sep \linkitem{https://github.com/ak1bhasan/0-1_Knapsack_Visualizer}{Knapsack}}
 \begin{itemize}
   \item Co-authored a Java desktop app animating sorting and searching step by step, and a C++ dynamic programming visualizer that prints the complete DP table and traces item choices.
@@ -142,11 +143,11 @@
 \section{Technical Skills}
 {\small
 \begin{tabularx}{\textwidth}{@{}l X@{}}
-  \textbf{Languages:} & Python, C, C++, Java, TypeScript, SQL \\[0.8pt]
-  \textbf{ML \& AI:} & PyTorch, torchvision, TensorFlow, Keras, scikit-learn, NLTK, spaCy, Gemini API \\[0.8pt]
-  \textbf{Data \& Scientific:} & NumPy, Pandas, Matplotlib, Seaborn, Jupyter \\[0.8pt]
-  \textbf{Web \& Desktop:} & React, Next.js, Django REST Framework, Flask, Streamlit, Electron \\[0.8pt]
-  \textbf{Databases \& Tools:} & PostgreSQL, MySQL, SQLAlchemy, Git, GitHub, Vite, Flex, Bison, Colab, Kaggle
+  \textbf{Programming Languages:} & Python, C, C++, Java, TypeScript, SQL \\[0.6pt]
+  \textbf{Machine Learning \& AI:} & PyTorch, torchvision, TensorFlow, Keras, scikit-learn, NLTK, spaCy, Gemini API \\[0.6pt]
+  \textbf{Scientific Computing:} & NumPy, Pandas, Matplotlib, Seaborn, Jupyter \\[0.6pt]
+  \textbf{Software Development:} & React, Next.js, Django REST Framework, Flask, Streamlit, Electron \\[0.6pt]
+  \textbf{Databases \& Platforms:} & PostgreSQL, MySQL, SQLAlchemy, Git, GitHub, Vite, Flex, Bison, Colab, Kaggle, VS Code
 \end{tabularx}
 }
 
