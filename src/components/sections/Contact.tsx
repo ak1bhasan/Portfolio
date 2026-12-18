@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Check, Copy, Mail } from 'lucide-react'
 import { profile } from '../../data/profile'
 import { smoothScrollToSection } from '../../lib/smoothScroll'
@@ -136,12 +136,6 @@ function MessageForm() {
     }
   }
 
-  function handleMailAppClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (!validateOrFocus()) {
-      event.preventDefault()
-    }
-  }
-
   async function handleCopyMessage() {
     const fullText = `To: ${draft.to}\nSubject: ${draft.subject}\n\n${draft.body}`
     const ok = await copyText(fullText)
@@ -233,8 +227,7 @@ function MessageForm() {
         </button>
         <a
           className="text-link"
-          href={draft.mailtoUrl}
-          onClick={handleMailAppClick}
+          href={validation.valid ? draft.mailtoUrl : mailto}
         >
           Use email app
         </a>

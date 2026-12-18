@@ -239,7 +239,7 @@ function StillMesh() {
   const pair = (i: number) => outX[i].toFixed(1) + ' ' + outY[i].toFixed(1)
   return (
     <svg className="akib-mesh" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
-      <g stroke={cfg.ink} strokeWidth="0.85" strokeOpacity={cfg.strokeOpacity} fill={cfg.paper}>
+      <g stroke={cfg.ink} strokeWidth="0.85" strokeOpacity={cfg.strokeOpacity} fill="var(--paper, #fafbf8)">
         {Array.from({ length: rows }, (_, r) => {
           let line = ''
           let ribs = ''
@@ -262,7 +262,7 @@ export function SurfaceCanvas() {
   useEffect(() => {
     if (!canvasRef.current) return
     const el = canvasRef.current
-    const context = el.getContext('2d', { alpha: false })
+    const context = el.getContext('2d')
     if (!context) {
       setFallback(true)
       return
@@ -277,6 +277,8 @@ export function SurfaceCanvas() {
     let reducedMotion = preference.matches
     let width = 0
     let height = 0
+    let viewportWidth = 0
+    let edgeMask: CanvasGradient | null = null
     let phase = 0
     let visible = true
     let scrolling = false
@@ -287,14 +289,40 @@ export function SurfaceCanvas() {
 
     el.dataset.motionMode = reducedMotion ? 'reduced' : 'full'
 
+    function buildEdgeMask(vw: number): CanvasGradient | null {
+      if (vw <= 768) return null
+      const gradient = ctx.createLinearGradient(0, 0, cfg.designWidth, 0)
+      if (vw >= 2016) {
+        gradient.addColorStop(0, '#000')
+        gradient.addColorStop(0.25, '#000')
+        gradient.addColorStop(0.35, 'rgba(0,0,0,0)')
+        gradient.addColorStop(0.9, 'rgba(0,0,0,0)')
+        gradient.addColorStop(1, '#000')
+      } else if (vw >= 1552) {
+        gradient.addColorStop(0, '#000')
+        gradient.addColorStop(0.23, '#000')
+        gradient.addColorStop(0.37, 'rgba(0,0,0,0)')
+      } else if (vw <= 1024) {
+        gradient.addColorStop(0, '#000')
+        gradient.addColorStop(0.22, '#000')
+        gradient.addColorStop(0.36, 'rgba(0,0,0,0)')
+      } else {
+        gradient.addColorStop(0, '#000')
+        gradient.addColorStop(0.21, '#000')
+        gradient.addColorStop(0.35, 'rgba(0,0,0,0)')
+      }
+      return gradient
+    }
+
     function paint() {
       if (!width || !height) return
       const ampScale = reducedMotion ? cfg.reducedAmplitudeScale : 1
       evaluateSurface(mesh, phase, ampScale)
 
       const { rows, columns, outX, outY } = mesh
-      ctx.fillStyle = cfg.paper
-      ctx.fillRect(0, 0, cfg.designWidth, cfg.designHeight)
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.clearRect(0, 0, cfg.designWidth, cfg.designHeight)
+      ctx.fillStyle = '#000'
       ctx.strokeStyle = STROKE_RGBA
       ctx.lineWidth = compact ? 1.12 : 0.78
       ctx.lineJoin = 'bevel'
@@ -303,15 +331,19 @@ export function SurfaceCanvas() {
         const base = r * columns
         const end = base + columns
 
-        ctx.beginPath()
-        ctx.moveTo(outX[base], outY[base])
-        for (let i = base + 1; i < end; i++) {
-          ctx.lineTo(outX[i], outY[i])
+        if (r > 0) {
+          ctx.globalCompositeOperation = 'destination-out'
+          ctx.beginPath()
+          ctx.moveTo(outX[base], outY[base])
+          for (let i = base + 1; i < end; i++) {
+            ctx.lineTo(outX[i], outY[i])
+          }
+          ctx.lineTo(1280, cfg.designHeight + 4)
+          ctx.lineTo(-280, cfg.designHeight + 4)
+          ctx.closePath()
+          ctx.fill()
+          ctx.globalCompositeOperation = 'source-over'
         }
-      ctx.lineTo(1280, cfg.designHeight + 4)
-      ctx.lineTo(-280, cfg.designHeight + 4)
-        ctx.closePath()
-        ctx.fill()
 
         ctx.beginPath()
         ctx.moveTo(outX[base], outY[base])
@@ -325,6 +357,13 @@ export function SurfaceCanvas() {
           }
         }
         ctx.stroke()
+      }
+
+      if (edgeMask) {
+        ctx.globalCompositeOperation = 'destination-out'
+        ctx.fillStyle = edgeMask
+        ctx.fillRect(0, 0, cfg.designWidth, cfg.designHeight)
+        ctx.globalCompositeOperation = 'source-over'
       }
     }
 
@@ -365,6 +404,7 @@ export function SurfaceCanvas() {
       if (disposed) return
       const nextWidth = el.clientWidth
       const nextHeight = el.clientHeight
+      const nextViewportWidth = window.innerWidth
       const nextCompact = small.matches
       const scale = Math.min(window.devicePixelRatio || 1, 1.5)
       const nextPixelW = Math.max(1, Math.round(nextWidth * scale))
@@ -373,6 +413,7 @@ export function SurfaceCanvas() {
       if (
         nextWidth === width &&
         nextHeight === height &&
+        nextViewportWidth === viewportWidth &&
         nextCompact === compact &&
         el.width === nextPixelW &&
         el.height === nextPixelH
@@ -382,6 +423,7 @@ export function SurfaceCanvas() {
 
       width = nextWidth
       height = nextHeight
+      viewportWidth = nextViewportWidth
       if (compact !== nextCompact) {
         compact = nextCompact
         mesh = createMeshBuffers(compact)
@@ -389,6 +431,7 @@ export function SurfaceCanvas() {
       el.width = nextPixelW
       el.height = nextPixelH
       ctx.setTransform(el.width / cfg.designWidth, 0, 0, el.height / cfg.designHeight, 0, 0)
+      edgeMask = buildEdgeMask(viewportWidth)
       paint()
       schedule()
     }
@@ -427,11 +470,8 @@ export function SurfaceCanvas() {
     const size = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize)
 
     resize()
-    if (size) {
-      size.observe(el)
-    } else {
-      window.addEventListener('resize', resize)
-    }
+    size?.observe(el)
+    window.addEventListener('resize', resize, { passive: true })
     visibility?.observe(heroEl)
     window.addEventListener('scroll', onScroll, { passive: true })
     document.addEventListener('visibilitychange', schedule)
@@ -441,11 +481,8 @@ export function SurfaceCanvas() {
       disposed = true
       cancelAnimationFrame(frame)
       window.clearTimeout(scrollResumeTimer)
-      if (size) {
-        size.disconnect()
-      } else {
-        window.removeEventListener('resize', resize)
-      }
+      size?.disconnect()
+      window.removeEventListener('resize', resize)
       visibility?.disconnect()
       window.removeEventListener('scroll', onScroll)
       document.removeEventListener('visibilitychange', schedule)

@@ -61,18 +61,6 @@
     left: calc(53% + 2.25rem);
   }
 }
-.portrait::before {
-  content: "";
-  position: absolute;
-  left: 59%;
-  bottom: 0;
-  height: 100%;
-  width: 74vw;
-  transform: translateX(-50%);
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to right, var(--paper) 21%, transparent 35%);
-}
 .akib-mesh {
   left: 59%;
   display: block;
@@ -84,17 +72,8 @@
   contain: layout paint;
 }
 @media (min-width: 97rem) {
-  .portrait::before,
   .akib-mesh {
     width: min(80vw, 88rem);
-  }
-  .portrait::before {
-    background: linear-gradient(to right, var(--paper) 23%, transparent 37%);
-  }
-}
-@media (min-width: 126rem) {
-  .portrait::before {
-    background: linear-gradient(to right, var(--paper) 25%, transparent 35%, transparent 90%, var(--paper));
   }
 }
 @media (min-width: 64rem) and (max-height: 50rem) {
@@ -106,9 +85,7 @@
   .hero-actions { gap: .5rem 1.25rem; }
   .hero-actions .socials { gap: 1.1rem; }
   .hero-copy { padding-block: 3.25rem; }
-  .portrait::before,
   .akib-mesh { width: 78vw; height: 92%; }
-  .portrait::before { background: linear-gradient(to right, var(--paper) 22%, transparent 36%); }
   .photo { height: min(117%, 61vw); bottom: -12%; }
   .hero-actions .primary { padding-inline: 1.1rem; }
 }
@@ -124,7 +101,6 @@
   .portrait { height: clamp(14rem, 62vw, 22rem); margin-top: .55rem; }
   .portrait .akib-mesh,
   .portrait .photo { left: 50%; }
-  .portrait::before { display: none; }
   .akib-mesh { height: 100%; width: max(120vw, 34rem); }
   .photo { height: 126%; bottom: -24%; }
 }

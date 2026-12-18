@@ -4,7 +4,7 @@ Source code for the personal portfolio website of **Md. Masudul Hasan Akib**, a 
 
 Built as a fast, zero-backend static single-page application using **React 19**, **TypeScript**, **Vite 7**, and **Tailwind CSS 4**, with self-hosted variable typography (**Newsreader** and **Inter**) and minimal runtime dependencies.
 
-[LinkedIn](https://www.linkedin.com/in/ak1bhasan/) · [GitHub](https://github.com/ak1bhasan) · [Email](mailto:akibhasan011@gmail.com)
+[Live Portfolio](https://ak1bhasan.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ak1bhasan/) · [GitHub](https://github.com/ak1bhasan) · [Email](mailto:akibhasan011@gmail.com)
 
 ---
 

@@ -26,7 +26,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --paper: #fafbf8;
   --ink: #14241f;
   --body: #40504b;
