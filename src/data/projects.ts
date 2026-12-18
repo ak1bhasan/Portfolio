@@ -1,77 +1,108 @@
-import type { CourseworkRepo, FeaturedProject, Project } from '../types/portfolio'
+import type {
+  CourseworkRepo,
+  FeaturedProject,
+  Project,
+} from '../types/portfolio'
 
-export const zenflowFeatured: FeaturedProject = {
-  id: 'zenflow',
-  name: 'ZenFlow',
-  label: 'Web application · Team project',
-  category: 'systems-web',
-  description:
-    'ZenFlow combines a student’s calendar, task list and expense tracker in one web application, supporting multi-currency spending logs, monthly category budgets and spending charts.',
-  contribution: 'I worked on backend features in Django REST Framework and collaborated with my team across the application.',
-  technologies: ['Next.js', 'TypeScript', 'Django REST Framework', 'PostgreSQL'],
-  githubUrl: 'https://github.com/ak1bhasan/ZenFlow',
-  liveDemoUrl: 'https://zenflowbd.vercel.app/',
-  gallery: [
-    {
-      src: '/images/projects/zenflow-dashboard.webp',
-      alt: 'ZenFlow dashboard with a daily task list, weekly activity and monthly spending.',
-      width: 1280,
-      height: 988,
-      label: 'Overview',
-      caption: 'Today’s tasks and reminders alongside a summary of this month’s expenses.',
-    },
-    {
-      src: '/images/projects/zenflow-expenses.webp',
-      alt: 'ZenFlow ledger with category filters and expenses in multiple currencies.',
-      width: 1280,
-      height: 1244,
-      label: 'Expenses',
-      caption: 'The expense ledger groups purchases by date, category and currency.',
-    },
-    {
-      src: '/images/projects/zenflow-budgets.webp',
-      alt: 'ZenFlow budget screen showing spending against limits for each category.',
-      width: 1280,
-      height: 1643,
-      label: 'Budgets',
-      caption: 'Each category shows spending against its monthly limit.',
-    },
-    {
-      src: '/images/projects/zenflow-analytics.webp',
-      alt: 'ZenFlow charts showing spending by date, category and payment method.',
-      width: 1280,
-      height: 1268,
-      label: 'Analytics',
-      caption: 'Spending trends by day, category and payment method.',
-    },
-  ],
-}
-
-export const studies: Project[] = [
+export const featuredProjects: FeaturedProject[] = [
+  {
+    id: 'zenflow',
+    name: 'ZenFlow',
+    category: 'software',
+    label: 'Web application · Team project',
+    description:
+      'A student productivity platform combining task management, calendars, budgets and expense tracking. I contributed to backend development using Django REST Framework.',
+    technologies: ['Next.js', 'TypeScript', 'Django REST Framework', 'PostgreSQL'],
+    githubUrl: 'https://github.com/ak1bhasan/ZenFlow',
+    liveDemoUrl: 'https://zenflowbd.vercel.app/',
+    caseStudySlug: 'zenflow',
+    caseStudyPath: '/projects/zenflow',
+    galleryTone: 'light',
+    gallery: [
+      {
+        src: '/images/projects/zenflow-dashboard.webp',
+        alt: 'ZenFlow dashboard with a daily task list, weekly activity and monthly spending.',
+        width: 1280,
+        height: 988,
+        label: 'Overview',
+        caption: 'Today’s tasks and reminders alongside a summary of this month’s expenses.',
+      },
+      {
+        src: '/images/projects/zenflow-expenses.webp',
+        alt: 'ZenFlow ledger with category filters and expenses in multiple currencies.',
+        width: 1280,
+        height: 1244,
+        label: 'Expenses',
+        caption: 'The expense ledger groups purchases by date, category and currency.',
+      },
+      {
+        src: '/images/projects/zenflow-budgets.webp',
+        alt: 'ZenFlow budget screen showing spending against limits for each category.',
+        width: 1280,
+        height: 1643,
+        label: 'Budgets',
+        caption: 'Each category shows spending against its monthly limit.',
+      },
+      {
+        src: '/images/projects/zenflow-analytics.webp',
+        alt: 'ZenFlow charts showing spending by date, category and payment method.',
+        width: 1280,
+        height: 1268,
+        label: 'Analytics',
+        caption: 'Spending trends by day, category and payment method.',
+      },
+    ],
+  },
   {
     id: 'compilecraft',
     name: 'CompileCraft',
-    category: 'systems-web',
+    category: 'software',
     label: 'Compiler design · Individual project',
     description:
-      'I built an educational compiler for subsets of C, C++ and Java. The desktop editor lets students inspect the syntax tree and step through the three-address code on a custom virtual machine.',
+      'An educational compiler for subsets of C, C++ and Java, featuring syntax tree visualization and step-by-step execution on a custom virtual machine.',
     technologies: ['C', 'Flex', 'Bison', 'Electron', 'TypeScript'],
     githubUrl: 'https://github.com/ak1bhasan/CompileCraft',
-    screenshot: {
-      src: '/images/projects/compilecraft-ide.webp',
-      alt: 'CompileCraft desktop editor showing the source code, intermediate instructions and console.',
-      width: 1280,
-      height: 800,
-      caption: 'The Electron editor displays generated instructions alongside the source.',
-    },
+    caseStudySlug: 'compilecraft',
+    caseStudyPath: '/projects/compilecraft',
+    galleryTone: 'dark',
+    gallery: [
+      {
+        src: '/images/projects/compilecraft-ide.webp',
+        alt: 'CompileCraft desktop editor showing C source code, generated three-address code instructions and virtual machine console output.',
+        width: 1280,
+        height: 800,
+        label: 'TAC & Output',
+        caption: 'The Electron editor displays generated three-address code alongside source and VM output.',
+      },
+      {
+        src: '/images/projects/compilecraft-ast.webp',
+        alt: 'CompileCraft desktop editor showing the shared Abstract Syntax Tree panel for a compiled C program.',
+        width: 1280,
+        height: 800,
+        label: 'AST',
+        caption: 'Unified Abstract Syntax Tree constructed directly during Bison parsing.',
+      },
+      {
+        src: '/images/projects/compilecraft-console.webp',
+        alt: 'CompileCraft desktop editor running a C++ program with Flex token inspection and interactive console input.',
+        width: 1280,
+        height: 800,
+        label: 'Tokens & I/O',
+        caption: 'Interactive stdin/stdout console streaming through the custom TAC virtual machine with live Flex tokens.',
+      },
+    ],
   },
+]
+
+export const additionalProjects: Project[] = [
   {
     id: 'amazon-sentiment',
-    name: 'Amazon review sentiment',
+    name: 'Amazon Review Sentiment Analysis',
     category: 'ml-dl',
     label: 'Deep learning · Individual project',
+    resultHighlight: '90.18% test accuracy (GRU) · LSTM 88.86% · Simple RNN 81.56%',
     description:
-      'I compared Simple RNN, LSTM and GRU models on 50,000 Amazon reviews, monitoring validation splits during training before evaluating held-out test accuracy. Masking sequence padding in short reviews improved the gated models substantially, with GRU reaching 90.18% test accuracy ahead of LSTM at 88.86% and Simple RNN at 81.56%.',
+      'Compared three recurrent neural network architectures on 50,000 Amazon reviews. GRU achieved the highest test accuracy of 90.18%.',
     technologies: ['Python', 'TensorFlow', 'Keras', 'scikit-learn'],
     githubUrl: 'https://github.com/ak1bhasan/amazon-review-sentiment-analysis',
     screenshot: {
@@ -79,41 +110,17 @@ export const studies: Project[] = [
       alt: 'Bar chart comparing held-out test accuracy, precision, recall and F1 for Simple RNN, LSTM and GRU, with GRU reaching 90.18% test accuracy, LSTM 88.86% and Simple RNN 81.56%.',
       width: 1280,
       height: 815,
-      caption: 'Held-out test results with sequence masking, where GRU reached 90.18% accuracy, LSTM 88.86% and Simple RNN 81.56%.',
+      caption:
+        'Held-out test results with sequence masking, where GRU reached 90.18% accuracy, LSTM 88.86% and Simple RNN 81.56%.',
     },
   },
-  {
-    id: 'study-assistant',
-    name: 'AI Study Assistant',
-    category: 'ml-dl',
-    label: 'Multimodal AI · Individual project',
-    description:
-      'I built a study tool that turns images of course material into structured notes and quizzes. It uses the Gemini API to interpret uploaded pages and text-to-speech to read the notes aloud.',
-    technologies: ['Python', 'Streamlit', 'Gemini API', 'gTTS'],
-    githubUrl: 'https://github.com/ak1bhasan/AI_Study_Assistant',
-    liveDemoUrl: 'https://ai-studyassistant.streamlit.app/',
-  },
-  {
-    id: 'code-debugger',
-    name: 'AI Code Debugger',
-    category: 'ml-dl',
-    label: 'Multimodal AI · Individual project',
-    description:
-      'I built a Streamlit app that reads screenshots of programming errors with Gemini. A learner can ask for a hint first or view a suggested fix with a step-by-step explanation.',
-    technologies: ['Python', 'Streamlit', 'Gemini API', 'Pillow'],
-    githubUrl: 'https://github.com/ak1bhasan/AI_Code_Debugger_App',
-    liveDemoUrl: 'https://aidebug.streamlit.app/',
-  },
-]
-
-export const otherProjects: Project[] = [
   {
     id: 'movie-recommender',
     name: 'Movie Recommender System',
     category: 'ml-dl',
-    label: 'Machine learning',
+    label: 'Machine learning · Individual project',
     description:
-      'Given a film title, this app recommends five movies with similar themes. I vectorized movie metadata into text features and used cosine similarity to rank the closest matches.',
+      'Given a film title, this app recommends five movies with similar themes by vectorizing movie metadata into text features and ranking the closest matches with cosine similarity.',
     technologies: ['Python', 'scikit-learn', 'NLTK', 'Streamlit'],
     githubUrl: 'https://github.com/ak1bhasan/Movie-Recommender-System',
     liveDemoUrl: 'https://movie-recommender-system-iqko7nhkvwvuoeglp4pwid.streamlit.app/',
@@ -126,12 +133,37 @@ export const otherProjects: Project[] = [
     },
   },
   {
+    id: 'study-assistant',
+    name: 'AI Study Assistant',
+    category: 'ml-dl',
+    label: 'Applied AI · Individual project',
+    description:
+      'Converts lecture materials into structured notes, quizzes and audio explanations using Gemini AI.',
+    technologies: ['Python', 'Streamlit', 'Gemini API', 'gTTS'],
+    githubUrl: 'https://github.com/ak1bhasan/AI_Study_Assistant',
+    liveDemoUrl: 'https://ai-studyassistant.streamlit.app/',
+  },
+  {
+    id: 'code-debugger',
+    name: 'AI Code Debugger',
+    category: 'ml-dl',
+    label: 'Applied AI · Individual project',
+    description:
+      'Analyzes screenshots of programming errors and provides hints, suggested fixes and step-by-step explanations using Gemini AI.',
+    technologies: ['Python', 'Streamlit', 'Gemini API', 'Pillow'],
+    githubUrl: 'https://github.com/ak1bhasan/AI_Code_Debugger_App',
+    liveDemoUrl: 'https://aidebug.streamlit.app/',
+  },
+]
+
+export const moreProjects: Project[] = [
+  {
     id: 'shopnow',
     name: 'ShopNow',
-    category: 'systems-web',
+    category: 'software',
     label: 'Web application',
     description:
-      'I built a Flask storefront with separate customer and admin accounts. Customers can keep a cart between visits and check out with a simulated payment. Admins can track orders and inventory.',
+      'Flask storefront with separate customer and admin accounts. Customers keep a persistent cart between visits and check out with a simulated payment, while admins track orders and inventory.',
     technologies: ['Python', 'Flask', 'MySQL', 'SQLAlchemy'],
     githubUrl: 'https://github.com/ak1bhasan/ShopNow',
     screenshot: {
@@ -148,7 +180,7 @@ export const otherProjects: Project[] = [
     category: 'algorithms',
     label: 'Sorting and searching',
     description:
-      'A teammate and I built a Java desktop app that animates sorting and searching one step at a time. Students can enter their own values and watch how the order changes.',
+      'Collaborative Java desktop app that animates sorting and searching one step at a time. Students can enter their own values and watch how the order changes.',
     technologies: ['Java', 'Swing', 'AWT'],
     githubUrl: 'https://github.com/ak1bhasan/Algorithm-Visualizer',
   },
@@ -158,7 +190,7 @@ export const otherProjects: Project[] = [
     category: 'algorithms',
     label: 'Dynamic programming',
     description:
-      'A teammate and I wrote a C++ program that prints the full dynamic programming table. It traces each choice to show why a particular item ends up in the knapsack.',
+      'Collaborative C++ program that prints the full dynamic programming table and traces each choice to show why a particular item ends up in the knapsack.',
     technologies: ['C++', 'Dynamic programming'],
     githubUrl: 'https://github.com/ak1bhasan/0-1_Knapsack_Visualizer',
   },

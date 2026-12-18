@@ -13,7 +13,7 @@ export function Gallery({ title, images }: GalleryProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
-  const current = images[index]
+  const current = images[index] ?? images[0]
   const multiple = images.length > 1
 
   useEffect(() => {

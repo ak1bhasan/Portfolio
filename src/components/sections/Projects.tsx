@@ -1,19 +1,23 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
-import { otherProjects, studies, zenflowFeatured } from '../../data/projects'
+import {
+  additionalProjects,
+  featuredProjects,
+  moreProjects,
+} from '../../data/projects'
 import { clearRevealRef, revealRef, revealStyle } from '../../hooks/useReveal'
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator'
 import type { Project, ProjectCategory } from '../../types/portfolio'
+import { FeaturedProjectShowcase } from '../ui/FeaturedProjectShowcase'
 import { Gallery } from '../ui/ImageLightbox'
 import { ProjectLinks } from '../ui/ProjectLinks'
-import { ZenFlowShowcase } from '../ui/ZenFlowShowcase'
 import '../../styles/projects.css'
 
 type Filter = 'all' | ProjectCategory
 const categories: { id: Filter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'ml-dl', label: 'AI & ML' },
-  { id: 'systems-web', label: 'Software' },
+  { id: 'software', label: 'Software' },
   { id: 'algorithms', label: 'Algorithms' },
 ]
 
@@ -26,11 +30,13 @@ const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)'
 function getVisibleKeys(filter: Filter): Set<string> {
   const keys = new Set<string>()
   const matches = (project: Project) => filter === 'all' || project.category === filter
-  if (matches(zenflowFeatured)) keys.add('zenflow')
-  for (const study of studies) {
-    if (matches(study)) keys.add(study.id)
+  for (const project of featuredProjects) {
+    if (matches(project)) keys.add(project.id)
   }
-  if (otherProjects.some(matches)) keys.add('project-index')
+  for (const project of additionalProjects) {
+    if (matches(project)) keys.add(project.id)
+  }
+  if (moreProjects.some(matches)) keys.add('project-index')
   return keys
 }
 
@@ -200,11 +206,12 @@ export function Projects() {
     }
   }, [displayedFilter])
 
-  const matches = (project: Project) => displayedFilter === 'all' || project.category === displayedFilter
-  const feature = matches(zenflowFeatured)
-  const selected = studies.filter(matches)
-  const rows = otherProjects.filter(matches)
-  const total = Number(feature) + selected.length + rows.length
+  const matches = (project: Project) =>
+    displayedFilter === 'all' || project.category === displayedFilter
+  const visibleFeatured = featuredProjects.filter(matches)
+  const visibleAdditional = additionalProjects.filter(matches)
+  const visibleMore = moreProjects.filter(matches)
+  const total = visibleFeatured.length + visibleAdditional.length + visibleMore.length
   const skipReveal = hasFiltered.current
 
   return (
@@ -231,36 +238,55 @@ export function Projects() {
         </div>
       </div>
       <span className="sr-only" role="status">{total} projects shown</span>
+
       <div className="projects-stage" ref={stageRef}>
-        {feature && (
-          <ZenFlowShowcase
-            skipReveal={skipReveal}
-            itemRef={registerProjectItem('zenflow')}
-          />
-        )}
-        {selected.length > 0 && (
-          <div className="studies">
-            {selected.map((project, index) => (
-              <article
-                className={'study ' + project.id + (project.screenshot ? '' : ' study-text')}
+        {visibleFeatured.length > 0 && (
+          <div className="featured-list">
+            {visibleFeatured.map((project, index) => (
+              <FeaturedProjectShowcase
                 key={project.id}
-                ref={node => {
-                  if (skipReveal) clearRevealRef(node)
-                  else revealRef(node)
-                  registerProjectItem(project.id)(node)
-                }}
-                style={skipReveal ? undefined : revealStyle(index * 60)}
-              >
-                {project.screenshot && <Gallery title={project.name} images={[project.screenshot]} />}
-                <p className="kicker">{project.label}</p>
-                <h3 className="display">{project.name}</h3>
-                <p>{project.description}</p>
-                <ProjectLinks project={project} />
-              </article>
+                project={project}
+                reverse={index % 2 === 1}
+                delayMs={index * 60}
+                skipReveal={skipReveal}
+                itemRef={registerProjectItem(project.id)}
+              />
             ))}
           </div>
         )}
-        {rows.length > 0 && (
+
+        {visibleAdditional.length > 0 && (
+          <div className="additional-block">
+            {visibleFeatured.length > 0 && (
+              <h3 className="kicker section-subkicker">Additional projects</h3>
+            )}
+            <div className="studies">
+              {visibleAdditional.map((project, index) => (
+                <article
+                  className={'study ' + project.id + (project.screenshot ? '' : ' study-text')}
+                  key={project.id}
+                  ref={node => {
+                    if (skipReveal) clearRevealRef(node)
+                    else revealRef(node)
+                    registerProjectItem(project.id)(node)
+                  }}
+                  style={skipReveal ? undefined : revealStyle(index * 60)}
+                >
+                  {project.screenshot && <Gallery title={project.name} images={[project.screenshot]} />}
+                  <p className="kicker">{project.label}</p>
+                  <h3 className="display">{project.name}</h3>
+                  {project.resultHighlight && (
+                    <p className="study-result">{project.resultHighlight}</p>
+                  )}
+                  <p>{project.description}</p>
+                  <ProjectLinks project={project} />
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {visibleMore.length > 0 && (
           <div
             className="project-index"
             ref={node => {
@@ -269,8 +295,14 @@ export function Projects() {
               registerProjectItem('project-index')(node)
             }}
           >
-            <h3 className="kicker">{feature || selected.length ? 'More projects' : 'Algorithm visualizers'}</h3>
-            {rows.map(project => <ProjectRow key={project.id} project={project} />)}
+            <h3 className="kicker">
+              {visibleFeatured.length > 0 || visibleAdditional.length > 0
+                ? 'More projects'
+                : 'Algorithm visualizers'}
+            </h3>
+            {visibleMore.map(project => (
+              <ProjectRow key={project.id} project={project} />
+            ))}
           </div>
         )}
       </div>
