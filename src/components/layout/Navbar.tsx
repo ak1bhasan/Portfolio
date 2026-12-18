@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
-import { Mail, Menu, X } from 'lucide-react'
+import { Mail, Menu, Moon, Sun, X } from 'lucide-react'
 import { profile } from '../../data/profile'
+import { isModifiedClick, navigateTo } from '../../lib/router'
 import { smoothScrollToSection } from '../../lib/smoothScroll'
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator'
+import { useTheme } from '../../hooks/useTheme'
+import { BrandMark } from '../ui/BrandMark'
 import '../../styles/navigation.css'
 
 const navSections = [
@@ -38,7 +41,10 @@ interface CachedSection {
   top: number
 }
 
-function useActiveSection(headerRef: React.RefObject<HTMLElement | null>) {
+function useActiveSection(
+  headerRef: React.RefObject<HTMLElement | null>,
+  enabled: boolean,
+) {
   const [active, setActive] = useState('home')
   const activeRef = useRef('home')
   const lockRef = useRef<ScrollLockState | null>(null)
@@ -67,6 +73,7 @@ function useActiveSection(headerRef: React.RefObject<HTMLElement | null>) {
   )
 
   useEffect(() => {
+    if (!enabled) return
     let frame = 0
     let cachedSections: CachedSection[] = []
     let cachedHeaderHeight = 80
@@ -196,16 +203,21 @@ function useActiveSection(headerRef: React.RefObject<HTMLElement | null>) {
       window.removeEventListener('keydown', onKeyDown)
       cancelAnimationFrame(frame)
     }
-  }, [headerRef, setActiveSafe])
+  }, [enabled, headerRef, setActiveSafe])
 
   return { active, lockToSection }
 }
 
-export function Navbar() {
+export function Navbar({ activeSubpageSection }: { activeSubpageSection?: 'projects' | 'research' }) {
+  const isSubpage = Boolean(activeSubpageSection)
   const header = useRef<HTMLElement>(null)
-  const { active, lockToSection } = useActiveSection(header)
+  const { active: scrollActive, lockToSection } = useActiveSection(header, !isSubpage)
+  const active = activeSubpageSection ?? scrollActive
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
+  const { resolvedTheme, toggleTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
+  const themeLabel = isDark ? 'Switch to light theme' : 'Switch to dark theme'
 
   const underlineKey = active !== 'home' && active !== 'contact' ? active : null
   const { containerRef, indicatorRef, registerItem } = useSlidingIndicator<HTMLElement>(
@@ -239,11 +251,15 @@ export function Navbar() {
   }, [open])
 
   function handleNavClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+    if (isModifiedClick(event)) {
       return
     }
     event.preventDefault()
     setOpen(false)
+    if (isSubpage) {
+      navigateTo(id === 'home' ? '/' : '/#' + id)
+      return
+    }
     lockToSection(id)
     smoothScrollToSection(id)
     window.history.replaceState(null, '', '#' + id)
@@ -256,21 +272,33 @@ export function Navbar() {
       <div className="wrap masthead-inner">
         <a
           className="brand"
-          href="#home"
+          href={isSubpage ? '/' : '#home'}
           onClick={event => handleNavClick(event, 'home')}
           aria-label={profile.name + ' home'}
         >
-          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <BrandMark size={36} />
           {profile.shortName}
         </a>
-        <button
-          type="button" ref={trigger} className="menu-toggle"
-          aria-expanded={open} aria-controls="site-links"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
+        <div className="nav-controls">
+          <button
+            type="button"
+            className="theme-toggle theme-toggle-mobile"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            aria-pressed={isDark}
+            title={themeLabel}
+          >
+            {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+          </button>
+          <button
+            type="button" ref={trigger} className="menu-toggle"
+            aria-expanded={open} aria-controls="site-links"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
         <nav
           id="site-links"
           ref={containerRef}
@@ -279,7 +307,7 @@ export function Navbar() {
         >
           {navSections.map(({ id, label }) => (
             <a
-              key={id} href={'#' + id}
+              key={id} href={isSubpage ? '/#' + id : '#' + id}
               ref={id === 'contact' ? undefined : registerItem(id)}
               aria-current={active === id ? 'location' : undefined}
               className={id === 'contact' ? 'contact-link' : 'nav-link'}
@@ -289,6 +317,16 @@ export function Navbar() {
               {label}
             </a>
           ))}
+          <button
+            type="button"
+            className="theme-toggle theme-toggle-desktop"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            aria-pressed={isDark}
+            title={themeLabel}
+          >
+            {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+          </button>
           <span
             ref={indicatorRef}
             className="sliding-indicator nav-sliding-indicator"

@@ -1,20 +1,25 @@
 import { profile } from '../../data/profile'
 import { smoothScrollToSection } from '../../lib/smoothScroll'
+import { BrandMark } from '../ui/BrandMark'
 import '../../styles/footer.css'
 
-export function Footer() {
+export function Footer({ isSubpage = false }: { isSubpage?: boolean }) {
   return (
     <footer className="footer">
       <div className="wrap">
         <div className="signature">
-          <img src="/favicon.svg" width={26} height={26} alt="" />
+          <BrandMark size={26} />
           <span>© 2026 {profile.name} · {profile.location}</span>
         </div>
         <a
           className="text-link"
-          href="#home"
+          href={isSubpage ? '#main-content' : '#home'}
           onClick={event => {
             event.preventDefault()
+            if (isSubpage) {
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+              return
+            }
             smoothScrollToSection('home')
             window.history.replaceState(null, '', '#home')
           }}
