@@ -3,10 +3,10 @@
   line-height: 1.72;
   letter-spacing: -.01em;
   font-size: 1.0625rem;
-  max-width: 58ch;
+  max-width: 64ch;
 }
 .bio h2, .programming h2 { margin-bottom: 1.45rem; }
-.bio p + p { margin-top: 1rem; }
+.bio p + p { margin-top: 1.05rem; }
 .timeline { padding-top: .375rem; }
 .timeline article { padding-block: 1.35rem; }
 .timeline #experience { border-bottom: 1px solid var(--line); }
@@ -19,7 +19,27 @@
 }
 .timeline h4 { margin-top: .2rem; font-size: 1.19rem; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
 .institution { margin: .25rem 0 .45rem; font-weight: 530; color: var(--forest); }
-.institution a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.45rem; }
+.institution a { display: inline-flex; align-items: center; gap: .22rem; min-height: 2.75rem; margin-block: -.45rem; }
+.institution-external svg,
+.experience-profile-link svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.institution-external:hover svg,
+.experience-profile-link:hover svg {
+  transform: translate(2px, -2px);
+}
+.experience-links {
+  margin-top: .55rem;
+}
+.experience-profile-link {
+  color: var(--forest);
+  font-size: .9rem;
+  gap: .3rem;
+  text-decoration-color: var(--link-underline);
+}
+.experience-profile-link:hover {
+  color: var(--deep);
+}
 .background-extras { margin-top: clamp(2.5rem, 4.25vw, 4rem); border-top: 1px solid var(--line); }
 .visible-block { border-bottom: 1px solid var(--line); padding-top: 1.75rem; }
 .visible-block h3.kicker { margin-bottom: 1rem; }
@@ -40,14 +60,27 @@
 .background-detail > summary:focus-visible { outline-offset: 2px; border-radius: var(--radius); }
 .tool-list, .notebooks { display: grid; gap: 1.75rem 3rem; padding-block: .5rem 2rem; }
 .tool-list { grid-template-columns: repeat(2, 1fr); }
-.tool-list dt, .notebooks a { font-weight: 580; }
-.tool-list dd, .training, .workshops-list li { color: var(--body); }
+.tool-list > div {
+  padding-top: .85rem;
+  border-top: 1px solid var(--line);
+}
+.tool-list dt, .notebooks a { font-weight: 600; color: var(--ink); }
+.tool-list dt { margin-bottom: .3rem; font-size: .95rem; }
+.tool-list dd, .training, .workshops-list li { color: var(--body); margin: 0; line-height: 1.6; }
 .notebooks { grid-template-columns: repeat(3, 1fr); }
 .notebooks a { display: inline-flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
 .notebooks .tech { margin-top: .4rem; }
 .notebook-intro { margin-top: .25rem; }
 .events, .training { padding-bottom: .875rem; }
 .events > li, .training li { display: grid; grid-template-columns: 22% 1fr; gap: 1.25rem; padding-block: 1.2rem; }
+.event-meta { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
+.record-kind {
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
 .events h4 { font-size: 1.1rem; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
 .events > li + li, .training li + li { border-top: 1px solid var(--line); }
 .organizer { margin-block: .2rem .4rem; font-size: .9rem; color: var(--muted); }
@@ -68,7 +101,7 @@
 }
 .judge-name { font-weight: 590; font-size: 1.125rem; letter-spacing: -.025em; transition: transform var(--ease); }
 .judge-note, .judge-handle { font-size: .875rem; color: var(--muted); }
-.judge-handle { text-align: right; color: var(--forest); text-decoration: underline; text-decoration-color: #8eafa5; text-underline-offset: .26em; }
+.judge-handle { text-align: right; color: var(--forest); text-decoration: underline; text-decoration-color: var(--link-underline); text-underline-offset: .26em; }
 .judge:hover { color: var(--forest); border-color: currentColor; }
 .judge:hover .judge-name { transform: translateX(3px); }
 @media (max-width: 65rem) {

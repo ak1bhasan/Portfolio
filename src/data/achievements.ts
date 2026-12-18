@@ -4,18 +4,20 @@ export const flagshipHonors: AchievementRecord[] = [
   {
     id: 'ai-builders-hackathon-2026',
     date: 'Dec 2026',
+    kind: 'Selection',
     title: 'Metropolitan University Inter-University AI Builders Hackathon 2026',
     organization: 'Team Insomiacs · Metropolitan University, Bangladesh',
     summary:
-      'Our team was one of 50 selected from more than 270 registered teams.',
+      'Selected among 50 teams from more than 270 registered teams.',
   },
   {
     id: 'vc-scholarship-2026',
     date: 'May 2026',
+    kind: 'Award',
     title: "Vice Chancellor's Scholarship",
     organization: 'Metropolitan University, Bangladesh',
     summary:
-      'I received this scholarship for academic performance.',
+      'Awarded for academic performance in Computer Science and Engineering.',
   },
 ]
 
@@ -23,10 +25,11 @@ export const supportingActivities: AchievementRecord[] = [
   {
     id: 'murs-workshops-2025-2026',
     date: 'Nov 2025 – Feb 2026',
+    kind: 'Workshops',
     title: 'Research Methodology & Academic Writing Workshops',
     organization: 'Metropolitan University Research Society (MURS)',
     summary:
-      'I attended three workshops on research methods, literature reviews and graduate study.',
+      'Attended three workshops covering research methods, literature reviews and graduate study preparation.',
     subItems: [
       {
         title: 'Research 360°: A Complete Guide for Students and Early Researchers',
@@ -45,18 +48,20 @@ export const supportingActivities: AchievementRecord[] = [
   {
     id: 'mudru-appreciation-2025',
     date: 'Oct 2025',
+    kind: 'Appreciation',
     title: 'MUDRU Certificate of Appreciation',
     organization: 'Metropolitan University Disaster Response Unit (MUDRU)',
     summary:
-      'I volunteered in flood relief and community support.',
+      'Volunteered in flood relief and community support efforts.',
   },
   {
     id: 'imupc-2025',
     date: 'Jun 2025',
+    kind: 'Participation',
     title: 'Intra Metropolitan University Programming Contest (IMUPC)',
     organization: 'Metropolitan University, Bangladesh',
     summary:
-      'I competed in the university’s programming contest.',
+      'Participated in the university’s algorithmic programming contest.',
   },
 ]
 
