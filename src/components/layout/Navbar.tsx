@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Mail, Menu, X } from 'lucide-react'
-import { profile } from '../data/profile'
-import { smoothScrollToSection } from '../lib/smoothScroll'
-import { useSlidingIndicator } from '../lib/useSlidingIndicator'
-import '../styles/navigation.css'
+import { profile } from '../../data/profile'
+import { smoothScrollToSection } from '../../lib/smoothScroll'
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator'
+import '../../styles/navigation.css'
 
 const navSections = [
   { id: 'projects', label: 'Projects' },

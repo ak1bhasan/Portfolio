@@ -1,8 +1,8 @@
 import { Plus } from 'lucide-react'
-import { courseworkRepos } from '../data/projects'
-import { skills } from '../data/skills'
-import { revealRef, revealStyle } from '../lib/useReveal'
-import { External } from './Links'
+import { courseworkRepos } from '../../data/projects'
+import { skills } from '../../data/skills'
+import { revealRef, revealStyle } from '../../hooks/useReveal'
+import { External } from '../ui/Links'
 
 export function Skills() {
   return (

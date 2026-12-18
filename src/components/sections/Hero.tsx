@@ -1,9 +1,9 @@
 import { MapPin } from 'lucide-react'
-import { profile } from '../data/profile'
-import { smoothScrollToSection } from '../lib/smoothScroll'
-import { Socials } from './Links'
-import { SurfaceCanvas } from './SurfaceCanvas'
-import '../styles/hero.css'
+import { profile } from '../../data/profile'
+import { smoothScrollToSection } from '../../lib/smoothScroll'
+import { Socials } from '../ui/Links'
+import { SurfaceCanvas } from '../ui/SurfaceCanvas'
+import '../../styles/hero.css'
 
 export function Hero() {
   const parts = profile.name.split(' ')

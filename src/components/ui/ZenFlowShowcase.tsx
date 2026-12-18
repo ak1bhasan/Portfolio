@@ -1,6 +1,6 @@
 import type { RefCallback } from 'react'
-import { zenflowFeatured as project } from '../data/projects'
-import { clearRevealRef, revealRef } from '../lib/useReveal'
+import { zenflowFeatured as project } from '../../data/projects'
+import { clearRevealRef, revealRef } from '../../hooks/useReveal'
 import { Gallery } from './ImageLightbox'
 import { ProjectLinks } from './ProjectLinks'
 

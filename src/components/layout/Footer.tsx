@@ -1,6 +1,6 @@
-import { profile } from '../data/profile'
-import { smoothScrollToSection } from '../lib/smoothScroll'
-import '../styles/footer.css'
+import { profile } from '../../data/profile'
+import { smoothScrollToSection } from '../../lib/smoothScroll'
+import '../../styles/footer.css'
 
 export function Footer() {
   return (

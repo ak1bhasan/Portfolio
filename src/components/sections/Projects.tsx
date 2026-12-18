@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
-import { otherProjects, studies, zenflowFeatured } from '../data/projects'
-import { clearRevealRef, revealRef, revealStyle } from '../lib/useReveal'
-import { useSlidingIndicator } from '../lib/useSlidingIndicator'
-import type { Project, ProjectCategory } from '../types/portfolio'
-import { Gallery } from './ImageLightbox'
-import { ProjectLinks } from './ProjectLinks'
-import { ZenFlowShowcase } from './ZenFlowShowcase'
-import '../styles/projects.css'
+import { otherProjects, studies, zenflowFeatured } from '../../data/projects'
+import { clearRevealRef, revealRef, revealStyle } from '../../hooks/useReveal'
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator'
+import type { Project, ProjectCategory } from '../../types/portfolio'
+import { Gallery } from '../ui/ImageLightbox'
+import { ProjectLinks } from '../ui/ProjectLinks'
+import { ZenFlowShowcase } from '../ui/ZenFlowShowcase'
+import '../../styles/projects.css'
 
 type Filter = 'all' | ProjectCategory
 const categories: { id: Filter; label: string }[] = [

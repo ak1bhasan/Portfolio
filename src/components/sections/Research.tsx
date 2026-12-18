@@ -1,5 +1,5 @@
-import { revealRef, revealStyle } from '../lib/useReveal'
-import '../styles/research.css'
+import { revealRef, revealStyle } from '../../hooks/useReveal'
+import '../../styles/research.css'
 
 export function Research() {
   return (

@@ -1,8 +1,8 @@
-import { revealRef } from '../lib/useReveal'
+import { revealRef } from '../../hooks/useReveal'
 import { Achievements } from './Achievements'
 import { Experience } from './Experience'
 import { Skills } from './Skills'
-import '../styles/background.css'
+import '../../styles/background.css'
 
 export function About() {
   return (

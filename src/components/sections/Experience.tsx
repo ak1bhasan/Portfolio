@@ -1,7 +1,7 @@
-import { education } from '../data/education'
-import { researchExperience } from '../data/experience'
-import { revealRef, revealStyle } from '../lib/useReveal'
-import { External } from './Links'
+import { education } from '../../data/education'
+import { researchExperience } from '../../data/experience'
+import { revealRef, revealStyle } from '../../hooks/useReveal'
+import { External } from '../ui/Links'
 
 export function Experience() {
   return (

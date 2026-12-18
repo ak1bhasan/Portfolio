@@ -1,5 +1,5 @@
 import { Github, Globe } from 'lucide-react'
-import type { Project } from '../types/portfolio'
+import type { Project } from '../../types/portfolio'
 import { External } from './Links'
 
 export function ProjectLinks({ project }: { project: Project }) {

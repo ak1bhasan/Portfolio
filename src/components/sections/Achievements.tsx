@@ -3,8 +3,8 @@ import {
   flagshipHonors,
   supportingActivities,
   trainingItems,
-} from '../data/achievements'
-import { revealRef, revealStyle } from '../lib/useReveal'
+} from '../../data/achievements'
+import { revealRef, revealStyle } from '../../hooks/useReveal'
 
 export function Achievements() {
   return (

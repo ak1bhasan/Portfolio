@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
-import type { ProjectScreenshot } from '../types/portfolio'
+import type { ProjectScreenshot } from '../../types/portfolio'
 
 interface GalleryProps {
   title: string

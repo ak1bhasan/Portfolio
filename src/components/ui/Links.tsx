@@ -1,6 +1,6 @@
 import { Github, Linkedin } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { profile } from '../data/profile'
+import { profile } from '../../data/profile'
 
 export function External({ href, children, label, className = 'text-link' }: {
   href: string

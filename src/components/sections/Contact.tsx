@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 import { Check, Copy, Mail } from 'lucide-react'
-import { profile } from '../data/profile'
-import { smoothScrollToSection } from '../lib/smoothScroll'
+import { profile } from '../../data/profile'
+import { smoothScrollToSection } from '../../lib/smoothScroll'
 import {
   CONTACT_LIMITS,
   buildInquiryDraft,
   validateContactFields,
   type ContactValidationErrors,
-} from '../lib/contactValidation'
-import { revealRef, revealStyle } from '../lib/useReveal'
-import { Socials } from './Links'
-import '../styles/contact.css'
+} from '../../lib/contactValidation'
+import { revealRef, revealStyle } from '../../hooks/useReveal'
+import { Socials } from '../ui/Links'
+import '../../styles/contact.css'
 
 const mailto = 'mailto:' + profile.email
 

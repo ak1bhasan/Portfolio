@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react'
-import { profile } from '../data/profile'
-import { revealRef } from '../lib/useReveal'
-import '../styles/resume.css'
+import { profile } from '../../data/profile'
+import { revealRef } from '../../hooks/useReveal'
+import '../../styles/resume.css'
 
 export function Resume() {
   return (

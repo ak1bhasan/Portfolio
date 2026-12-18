@@ -1,7 +1,7 @@
 import { Github } from 'lucide-react'
-import { cpPlatforms, cpRepoUrl } from '../data/competitiveProgramming'
-import { revealRef, revealStyle } from '../lib/useReveal'
-import { External } from './Links'
+import { cpPlatforms, cpRepoUrl } from '../../data/competitiveProgramming'
+import { revealRef, revealStyle } from '../../hooks/useReveal'
+import { External } from '../ui/Links'
 
 export function CompetitiveProgramming() {
   return (
