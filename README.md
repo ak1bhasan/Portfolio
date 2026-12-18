@@ -1,61 +1,120 @@
-# Md. Masudul Hasan Akib
+# Md. Masudul Hasan Akib: Personal Portfolio
 
-Personal portfolio built with React 19, TypeScript, Vite 7 and Tailwind CSS 4. It is a static site with one page and section links.
+Source code for the personal portfolio website of **Md. Masudul Hasan Akib**, a Computer Science and Engineering undergraduate at [Metropolitan University](https://metrouni.edu.bd/) (Sylhet, Bangladesh) and Undergraduate Research Assistant at DeepNet Lab.
 
-## Run the site
+Built as a fast, zero-backend static single-page application using **React 19**, **TypeScript**, **Vite 7**, and **Tailwind CSS 4**, with self-hosted variable typography (**Newsreader** and **Inter**) and minimal runtime dependencies.
 
-Use Node.js 22.12 or newer and npm. The build was checked on Node.js 24.24.0. Open a terminal inside the Portfolio directory, where this file and `package.json` are located.
+[LinkedIn](https://www.linkedin.com/in/ak1bhasan/) · [GitHub](https://github.com/ak1bhasan) · [Email](mailto:akibhasan011@gmail.com)
 
-```sh
+---
+
+## Sections and Features
+
+- **Hero and Mathematical Surface Canvas**: Full-bleed hero with a continuously animated 2D canvas wireframe (`src/components/SurfaceCanvas.tsx`) that automatically pauses when scrolled out of view, when the browser tab is hidden, or during active scroll bursts, and resumes smoothly from its exact phase.
+- **Selected Projects**: Filterable showcase (**All**, **AI & ML**, **Software**, **Algorithms**) with a shared sliding underline indicator, FLIP card transitions, and an accessible full-size image lightbox (`src/components/ImageLightbox.tsx`).
+- **Research**: Overview of ongoing computer vision work on wheat leaf disease classification at DeepNet Lab, paired with a conceptual pipeline diagram (`public/images/wheat-pipeline.svg`).
+- **About, Education, Skills, and Honors**: Structured academic timeline, technical skill groups, workshop/scholarship highlights, and competitive programming profiles (Codeforces, AtCoder, CodeChef, LeetCode).
+- **Resume Section and LaTeX Source**: Dedicated `#resume` section linked to a centralized Google Drive PDF URL in `src/data/profile.ts`, alongside the one-page LaTeX resume source in `resume/akib-resume.tex`.
+- **Zero-Backend Contact Form**: Three-field inquiry form (**Name**, **Email**, **Message**) that validates required fields client-side (rejecting whitespace-only input while preserving any non-empty contact input), opens a prefilled **Gmail compose** tab, provides a **Use email app** (`mailto:`) fallback, and offers a one-click copy fallback for long messages.
+- **Navigation and Motion**: Sticky header with active-section tracking, shared sliding indicator (`src/lib/useSlidingIndicator.ts`), smooth anchored scrolling (`src/lib/smoothScroll.ts`), one-time scroll reveals (`src/lib/useReveal.ts`), full keyboard support, and `prefers-reduced-motion` awareness.
+
+## Tech Stack
+
+| Layer | Tools |
+| --- | --- |
+| Framework | React 19, TypeScript 5.8 |
+| Build & Styling | Vite 7, Tailwind CSS 4, modular CSS (`src/styles/`) |
+| Typography & Icons | `@fontsource-variable/newsreader`, `@fontsource-variable/inter`, `lucide-react` |
+| Quality & Testing | ESLint (`typescript-eslint`, `jsx-a11y`, `react-hooks`), Node test runner (`scripts/test-contact.mjs`) |
+| Resume | LaTeX (`resume/akib-resume.tex`, compiled with Tectonic / XeLaTeX) |
+
+## Project Structure
+
+```text
+Portfolio/
+├── public/
+│   ├── images/
+│   │   ├── profile/          # Hero portrait (WebP)
+│   │   ├── projects/         # Project screenshots (WebP)
+│   │   └── wheat-pipeline.svg
+│   ├── licenses/             # Font and runtime license notices
+│   ├── robots.txt
+│   └── sitemap.xml
+├── resume/
+│   ├── akib-resume.tex       # Single-page LaTeX resume source
+│   ├── akib-headshot.jpg     # Studio headshot used in the resume
+│   └── Md_Masudul_Hasan_Akib_Resume.pdf
+├── scripts/
+│   └── test-contact.mjs      # Unit tests for contact validation & compose URLs
+├── src/
+│   ├── components/           # Section and UI components
+│   ├── data/                 # Typed portfolio content (profile, projects, education, etc.)
+│   ├── lib/                  # Contact validation, smooth scrolling, reveal & indicator hooks
+│   ├── styles/               # Section-specific stylesheets
+│   ├── types/                # Shared TypeScript interfaces
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+└── vite.config.ts            # Includes production resume placeholder safeguard
+```
+
+## Getting Started
+
+Requires **Node.js 22.12+** and **npm** (verified on Node.js 24.24.0). No API keys, environment variables, or external services are required.
+
+```bash
+git clone https://github.com/ak1bhasan/Portfolio.git
+cd Portfolio
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually http://localhost:5173. Stop the server with Ctrl+C. The first installation needs internet access. You do not need an account, API key or database.
+Open the local URL printed by Vite (typically `http://localhost:5173`).
 
-## Check and build
+## Scripts and Verification
 
-```sh
-npm run lint
-npm run typecheck
-npm run build
-npm run preview
+```bash
+npm run lint                         # Run ESLint across the codebase
+npm run typecheck                    # Run strict TypeScript project checks
+node --test scripts/test-contact.mjs # Run contact validation & URL builder tests
+npm run build                        # Typecheck and build production bundle into dist/
+npm run preview                      # Preview the production build locally
 ```
 
-The preview command serves the production build, usually at http://localhost:4173. For static hosting (GitHub Pages or Vercel), serve the **contents of `dist/`** at the site root with no backend required. Run the build again after changing the source. A subdirectory deployment requires adjusting the base URL and public image paths first.
+To enforce that no temporary placeholder resume URL is present during CI or release builds:
 
-## Update the content
+```bash
+REQUIRE_FINAL_RESUME=true npm run build
+```
 
-| Change | File |
+## Updating Content
+
+All portfolio data is separated from presentation under `src/data/`:
+
+| Content | Location |
 | --- | --- |
-| Name, photograph, email, GitHub, LinkedIn or resume link | `src/data/profile.ts` |
-| Projects, demo links, image descriptions and study notebooks | `src/data/projects.ts` |
-| Degree, research role, awards, courses and tools | `src/data/education.ts`, `experience.ts`, `achievements.ts`, `skills.ts` |
-| Online judge profiles and handles | `src/data/competitiveProgramming.ts` |
-| Introduction, biography and research summary | `src/components/Hero.tsx`, `About.tsx`, `Research.tsx` |
-| Resume section and styling | `src/components/Resume.tsx` and `src/styles/resume.css` |
-| Metadata, social descriptions and fallback contact | `index.html` |
-| Fonts, colors, layout and section styles | `src/index.css` and `src/styles/` |
-| Navigation order, current section and mobile menu | `src/App.tsx` and `src/components/Navbar.tsx` |
-| Image lightbox, project filters and links | `src/components/ImageLightbox.tsx`, `Projects.tsx`, `ProjectLinks.tsx`, `ZenFlowShowcase.tsx` |
-| Contact form, validation, social links and footer | `src/components/Contact.tsx`, `src/lib/contactValidation.ts`, `Links.tsx`, `Footer.tsx` |
+| Name, email, social links, portrait, and `resumeUrl` | `src/data/profile.ts` |
+| Projects, categories, screenshots, and live/repo links | `src/data/projects.ts` |
+| Education, research experience, honors, and skills | `src/data/education.ts`, `experience.ts`, `achievements.ts`, `skills.ts` |
+| Competitive programming handles and URLs | `src/data/competitiveProgramming.ts` |
+| Section copy and layout | `src/components/` and `src/styles/` |
+| Page metadata, Open Graph tags, and structured data | `index.html` |
 
-The original portrait and eight project images are in `public/images/`. The animated hero background is rendered on a 2D canvas by `src/components/SurfaceCanvas.tsx` and illustrates a mathematical surface without experimental data. The research section includes a conceptual pipeline SVG at `public/images/wheat-pipeline.svg`. The small monogram also supplies the page icon. Font and runtime license notices are under `public/licenses/`.
+### Updating the Resume
 
-## Resume link
+1. Edit `resume/akib-resume.tex` and recompile the PDF.
+2. Upload the updated PDF to Google Drive (or use **Manage versions -> Upload new version** on the existing Drive file to keep the same URL) with **Anyone with the link (Viewer)** enabled.
+3. If the sharing link changes, update `resumeUrl` in `src/data/profile.ts` and keep `resumeIsPlaceholder: false`.
 
-The Resume section (`#resume`) reads its destination from the centralized configuration in `src/data/profile.ts` (`resumeUrl` and `resumeIsPlaceholder`). To update the resume in the future, upload the new PDF to Google Drive with viewer link sharing enabled, update `resumeUrl` in `src/data/profile.ts`, keep `resumeIsPlaceholder: false`, and rebuild.
+## Deployment
 
-`vite.config.ts` includes a production build safeguard that prints a `[RESUME PLACEHOLDER WARNING]` banner (and fails the build when `REQUIRE_FINAL_RESUME=true`) if `resumeIsPlaceholder` is ever set to `true` or `resumeUrl` points to a placeholder link.
+This project outputs a fully static bundle in `dist/` and requires no backend:
 
-## How contact works
+- **Vercel / Netlify / Root GitHub Pages (`username.github.io`)**: Build with `npm run build` and deploy `dist/` at the site root.
+- **Subpath GitHub Pages (`username.github.io/Portfolio/`)**: Set `base: '/Portfolio/'` in `vite.config.ts` and update root-relative `/images/...` paths before building.
 
-The email address is public on the page with a one-click copy button and direct `mailto:` link. Visitors can also fill in the three-field contact form (Name, Email and Message) and click **Continue to Gmail** to open a prefilled Gmail compose tab, or use **Use email app** for their default mail client.
+## Licenses
 
-All three fields are required and validated in `src/lib/contactValidation.ts` (including rejecting whitespace-only inputs while accepting any non-empty Email input and preserving it in the message signature). No API keys, backend services, or analytics are required. For long messages that exceed standard URL lengths, a **copy complete message** option is shown automatically.
-
-## Content and maintenance
-
-The profile, education and activities follow the supplied portfolio. Wheat disease classification is ongoing. The GitHub project READMEs document implementation details and demos, including [ZenFlow](https://github.com/ak1bhasan/ZenFlow), [sentiment analysis](https://github.com/ak1bhasan/amazon-review-sentiment-analysis), [the film recommender](https://github.com/ak1bhasan/Movie-Recommender-System), [AI Study Assistant](https://github.com/ak1bhasan/AI_Study_Assistant) and [AI Code Debugger](https://github.com/ak1bhasan/AI_Code_Debugger_App).
-
-Before public release, verify that the Google Drive resume link in `src/data/profile.ts` is publicly viewable and review time-sensitive entries such as the expected graduation date, the lab role, scholarship and team selection. The demo hosts and profile services control their own availability. Verify the destination again if you change any handle.
+Third-party font and library license notices are included in `public/licenses/`.
