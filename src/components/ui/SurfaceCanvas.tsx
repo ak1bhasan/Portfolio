@@ -26,9 +26,16 @@ export const SURFACE_CONFIG = {
 
 const cfg = SURFACE_CONFIG
 const motionQuery = '(prefers-reduced-motion: reduce)'
-const STROKE_RGBA = 'rgba(40, 127, 100, 0.59)'
+const LIGHT_STROKE_RGBA = 'rgba(40, 127, 100, 0.59)'
+const DARK_STROKE_RGBA = 'rgba(110, 212, 174, 0.34)'
 // 12.5ms avoids accidental skips on 60Hz panels with ±2ms VSync jitter while pacing 120Hz/144Hz displays to 60–72fps.
 const MIN_FRAME_MS = 12.5
+
+function getActiveStrokeColor(): string {
+  return document.documentElement.dataset.theme === 'dark'
+    ? DARK_STROKE_RGBA
+    : LIGHT_STROKE_RGBA
+}
 
 interface MeshBuffers {
   rows: number
@@ -239,7 +246,7 @@ function StillMesh() {
   const pair = (i: number) => outX[i].toFixed(1) + ' ' + outY[i].toFixed(1)
   return (
     <svg className="akib-mesh" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
-      <g stroke={cfg.ink} strokeWidth="0.85" strokeOpacity={cfg.strokeOpacity} fill="var(--paper, #fafbf8)">
+      <g stroke="var(--forest, #0B5745)" strokeWidth="0.85" strokeOpacity={cfg.strokeOpacity} fill="var(--paper, #FAFAF8)">
         {Array.from({ length: rows }, (_, r) => {
           let line = ''
           let ribs = ''
@@ -279,6 +286,7 @@ export function SurfaceCanvas() {
     let height = 0
     let viewportWidth = 0
     let edgeMask: CanvasGradient | null = null
+    let strokeRgba = getActiveStrokeColor()
     let phase = 0
     let visible = true
     let scrolling = false
@@ -323,7 +331,7 @@ export function SurfaceCanvas() {
       ctx.globalCompositeOperation = 'source-over'
       ctx.clearRect(0, 0, cfg.designWidth, cfg.designHeight)
       ctx.fillStyle = '#000'
-      ctx.strokeStyle = STROKE_RGBA
+      ctx.strokeStyle = strokeRgba
       ctx.lineWidth = compact ? 1.12 : 0.78
       ctx.lineJoin = 'bevel'
 
@@ -468,9 +476,23 @@ export function SurfaceCanvas() {
             { threshold: 0.01 },
           )
     const size = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize)
+    const themeObserver =
+      typeof MutationObserver === 'undefined'
+        ? null
+        : new MutationObserver(() => {
+            const nextStroke = getActiveStrokeColor()
+            if (nextStroke !== strokeRgba) {
+              strokeRgba = nextStroke
+              paint()
+            }
+          })
 
     resize()
     size?.observe(el)
+    themeObserver?.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
     window.addEventListener('resize', resize, { passive: true })
     visibility?.observe(heroEl)
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -482,6 +504,7 @@ export function SurfaceCanvas() {
       cancelAnimationFrame(frame)
       window.clearTimeout(scrollResumeTimer)
       size?.disconnect()
+      themeObserver?.disconnect()
       window.removeEventListener('resize', resize)
       visibility?.disconnect()
       window.removeEventListener('scroll', onScroll)

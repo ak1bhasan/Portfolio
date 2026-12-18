@@ -5,8 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Md. Masudul Hasan Akib | Computer Science &amp; Engineering</title>
     <meta name="description" content="Software projects, machine learning experiments, undergraduate research and competitive programming by Md. Masudul Hasan Akib, a final-year CSE student at Metropolitan University in Sylhet, Bangladesh." />
-    <meta name="theme-color" content="#fafbf8" />
-    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#FAFAF8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var pref = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          var resolved = pref === 'system'
+            ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : pref;
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.themePreference = pref;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', resolved === 'dark' ? '#101614' : '#FAFAF8');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <link rel="canonical" href="https://ak1bhasan.vercel.app/" />
     <meta property="og:site_name" content="Md. Masudul Hasan Akib" />
     <meta property="og:title" content="Md. Masudul Hasan Akib | Computer Science &amp; Engineering" />

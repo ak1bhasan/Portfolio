@@ -26,21 +26,94 @@
 }
 
 :root {
-  color-scheme: only light;
-  --paper: #fafbf8;
-  --ink: #14241f;
-  --body: #40504b;
-  --muted: #586a63;
-  --line: #d4ddd6;
-  --forest: #095e49;
-  --deep: #073f34;
-  --tint: #eaf2ed;
+  color-scheme: light;
+  --paper: #FAFAF8;
+  --surface: #FFFFFF;
+  --ink: #171D1B;
+  --body: #52605B;
+  --muted: #52605B;
+  --line: #DFE6E2;
+  --line-strong: #B8C8BF;
+  --forest: #0B5745;
+  --deep: #08745A;
+  --on-accent: #FFFFFF;
+  --tint: #EDF4F0;
+  --tint-strong: #DCEAE2;
+  --link-underline: #8EAEA4;
+  --focus-ring: rgba(11, 87, 69, 0.16);
+  --error: #9B2C2C;
+  --error-ring: rgba(155, 44, 44, 0.14);
+  --research-bg: #093F35;
+  --research-surface: #073129;
+  --research-border: #23554B;
+  --gallery-bg: #DFECE7;
+  --gallery-dark-bg: #171923;
+  --gallery-chart-bg: #EEF0ED;
+  --code-bg: #ECF3EE;
+  --code-ink: #0B5745;
+  --scrollbar-thumb: #B4C7BD;
+  --card-shadow: 0 10px 30px -14px rgba(9, 63, 53, 0.12);
+  --selection-bg: #B6E5CB;
+  --selection-ink: #062A22;
   --gutter: clamp(1.25rem, 7.8vw, 8rem);
   --max-width: 73.5rem;
   --header: 5rem;
   --section: clamp(3.5rem, 6vw, 6rem);
   --radius: .375rem;
   --ease: 160ms ease-out;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101614;
+  --surface: #18211E;
+  --ink: #F1F5F3;
+  --body: #ABBAB4;
+  --muted: #96A9A1;
+  --line: #2B3934;
+  --line-strong: #3D524A;
+  --forest: #6ED4AE;
+  --deep: #91E5C5;
+  --on-accent: #0B211B;
+  --tint: #141D1A;
+  --tint-strong: #1E2C27;
+  --link-underline: #467765;
+  --focus-ring: rgba(110, 212, 174, 0.22);
+  --error: #F08A8A;
+  --error-ring: rgba(240, 138, 138, 0.2);
+  --research-bg: #0B3028;
+  --research-surface: #08241E;
+  --research-border: #1F4A40;
+  --gallery-bg: #1B2622;
+  --gallery-dark-bg: #13161E;
+  --gallery-chart-bg: #EDF2EF;
+  --code-bg: #1E2B26;
+  --code-ink: #91E5C5;
+  --scrollbar-thumb: #384B44;
+  --card-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.48);
+  --selection-bg: #245B49;
+  --selection-ink: #F1F5F3;
+}
+
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .masthead,
+html.theme-transitioning section,
+html.theme-transitioning footer,
+html.theme-transitioning article,
+html.theme-transitioning .contact-form,
+html.theme-transitioning .case-study-card,
+html.theme-transitioning .study-text,
+html.theme-transitioning .disclosure-box,
+html.theme-transitioning .evaluation-note,
+html.theme-transitioning .preview,
+html.theme-transitioning input,
+html.theme-transitioning textarea {
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
 }
 
 @layer base {
@@ -77,9 +150,9 @@
   svg { flex-shrink: 0; }
   summary { list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  :focus-visible { outline: 3px solid #16836a; outline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
   [tabindex="-1"]:focus { outline: none; }
-  ::selection { color: #062a22; background: #b6e5cb; }
+  ::selection { color: var(--selection-ink); background: var(--selection-bg); }
   noscript { display: block; margin: 2rem; }
   noscript a { text-decoration: underline; }
 }
@@ -93,7 +166,7 @@
   background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #b4c7bd;
+  background: var(--scrollbar-thumb);
   border: 2px solid var(--paper);
   border-radius: 999px;
 }
@@ -114,7 +187,7 @@
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: thin;
-    scrollbar-color: #b4c7bd var(--paper);
+    scrollbar-color: var(--scrollbar-thumb) var(--paper);
   }
 }
 
@@ -157,7 +230,7 @@
 }
 .primary {
   min-height: 3rem;
-  color: white;
+  color: var(--on-accent);
   background: var(--forest);
   padding-inline: 1.55rem;
 }
@@ -173,7 +246,7 @@
   text-decoration-thickness: 1px;
   text-decoration-color: transparent;
 }
-.inline-link { color: var(--forest); text-decoration-color: #8eafa5; }
+.inline-link { color: var(--forest); text-decoration-color: var(--link-underline); }
 .text-link:hover, .inline-link:hover { text-decoration-color: currentColor; }
 .icon-button { width: 2.75rem; flex-shrink: 0; border-radius: var(--radius); }
 .icon-button:hover { background: var(--tint); }
