@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" role="img" aria-label="Conceptual CNN pipeline for wheat disease classification showing leaf input, convolutional layers and spatial attribution check">
+  <rect x="1" y="1" width="498" height="318" rx="8" fill="#08322a" stroke="#417064" stroke-width="1"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="11" fill="#add8bd" letter-spacing="0.06em" text-anchor="middle">
+    <text x="82" y="42">01 · LEAF INPUT</text>
+    <text x="242" y="42">02 · CNN FEATURES</text>
+    <text x="410" y="42">03 · ATTRIBUTION CHECK</text>
+  </g>
+  <!-- Stage 1: Wheat Leaf Frame -->
+  <rect x="26" y="64" width="112" height="148" rx="6" fill="#0b4036" stroke="#417064" stroke-width="1"/>
+  <path d="M56 190 C68 152 80 112 108 82 C92 122 86 158 56 190 Z" fill="none" stroke="#dbedcb" stroke-width="1.5"/>
+  <circle cx="88" cy="126" r="5" fill="#add8bd" fill-opacity="0.35" stroke="#dbedcb" stroke-width="1"/>
+  <circle cx="75" cy="148" r="3.5" fill="#add8bd" fill-opacity="0.35" stroke="#dbedcb" stroke-width="1"/>
+  <text x="82" y="232" font-family="Inter, Arial, sans-serif" font-size="11" fill="#d2e6dd" text-anchor="middle">Field / Leaf Photo</text>
+
+  <!-- Arrow 1 -->
+  <path d="M144 138 H172" stroke="#add8bd" stroke-width="1.25"/>
+  <path d="M167 134 L173 138 L167 142" fill="none" stroke="#add8bd" stroke-width="1.25"/>
+
+  <!-- Stage 2: CNN Feature Maps -->
+  <rect x="180" y="76" width="38" height="124" rx="4" fill="#0b4036" stroke="#add8bd" stroke-width="1"/>
+  <rect x="226" y="88" width="32" height="100" rx="4" fill="#0b4036" stroke="#add8bd" stroke-width="1" stroke-opacity="0.85"/>
+  <rect x="266" y="102" width="26" height="72" rx="4" fill="#0b4036" stroke="#dbedcb" stroke-width="1" stroke-opacity="0.85"/>
+  <g stroke="#417064" stroke-width="1">
+    <line x1="218" y1="108" x2="226" y2="112"/>
+    <line x1="218" y1="162" x2="226" y2="158"/>
+    <line x1="258" y1="120" x2="266" y2="124"/>
+    <line x1="258" y1="154" x2="266" y2="150"/>
+  </g>
+  <text x="236" y="232" font-family="Inter, Arial, sans-serif" font-size="11" fill="#d2e6dd" text-anchor="middle">Conv Layers</text>
+
+  <!-- Arrow 2 -->
+  <path d="M298 138 H326" stroke="#add8bd" stroke-width="1.25"/>
+  <path d="M321 134 L327 138 L321 142" fill="none" stroke="#add8bd" stroke-width="1.25"/>
+
+  <!-- Stage 3: Interpretability Check -->
+  <rect x="334" y="64" width="142" height="70" rx="6" fill="#0b4036" stroke="#add8bd" stroke-width="1"/>
+  <text x="405" y="94" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#fafbf8" text-anchor="middle">Lesion Cues</text>
+  <text x="405" y="114" font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#add8bd" text-anchor="middle">True pathology signal</text>
+
+  <rect x="334" y="144" width="142" height="68" rx="6" fill="#0b4036" stroke="#417064" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="405" y="173" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#d2e6dd" text-anchor="middle">Background Clues</text>
+  <text x="405" y="193" font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#9bc2b1" text-anchor="middle">Shortcut risk check</text>
+
+  <line x1="26" y1="262" x2="474" y2="262" stroke="#417064" stroke-width="1"/>
+  <text x="250" y="290" font-family="Inter, Arial, sans-serif" font-size="11" fill="#add8bd" text-anchor="middle">Spatial attribution check · Leaf pathology vs. field background</text>
+</svg>

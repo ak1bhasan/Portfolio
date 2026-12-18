@@ -1,0 +1,51 @@
+.resume {
+  background: var(--paper);
+}
+.resume-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding-block: clamp(3rem, 5vw, 4.75rem);
+  border-top: 1px solid var(--line);
+}
+.resume-copy {
+  min-width: 0;
+  max-width: 38rem;
+}
+.resume-copy h2 {
+  margin-block: .7rem 1rem;
+}
+.resume-copy > p:not(.kicker) {
+  max-width: 54ch;
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  letter-spacing: -.01em;
+}
+.resume-action {
+  flex-shrink: 0;
+}
+.resume-button {
+  white-space: nowrap;
+  max-width: 100%;
+}
+@media (max-width: 49rem) {
+  .resume-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-block: 3rem;
+  }
+  .resume-copy {
+    max-width: none;
+  }
+  .resume-copy > p:not(.kicker) {
+    font-size: 1rem;
+    max-width: 58ch;
+  }
+}
+@media (max-width: 36rem) {
+  .resume-copy h2 {
+    margin-block: .6rem .85rem;
+  }
+}

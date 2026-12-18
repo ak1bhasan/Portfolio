@@ -1,0 +1,169 @@
+\documentclass[9.5pt,a4paper]{article}
+
+\usepackage[top=0.38in,bottom=0.38in,left=0.50in,right=0.50in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks,pdfauthor={Md. Masudul Hasan Akib},pdftitle={Resume - Md. Masudul Hasan Akib}]{hyperref}
+
+% Restrained academic palette (prints cleanly in grayscale)
+\definecolor{ink}{HTML}{141414}
+\definecolor{muted}{HTML}{4A524E}
+\definecolor{accent}{HTML}{0B4036}
+\definecolor{rulegray}{HTML}{C6D0CA}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.03}
+\color{ink}
+
+% Clean uppercase section heading with thin academic rule
+\titleformat{\section}
+  {\small\bfseries\color{accent}}
+  {}
+  {0pt}
+  {\MakeUppercase}
+  [\vspace{1pt}{\color{rulegray}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+% Compact, readable bullet list
+\setlist[itemize]{
+  leftmargin=1.1em,
+  topsep=1.2pt,
+  itemsep=1pt,
+  parsep=0pt,
+  label=\textbullet
+}
+
+\newcommand{\entryhead}[4]{%
+  \textbf{#1} \hfill {\footnotesize\color{muted}#2}\\
+  {\footnotesize\textit{#3}} \hfill {\footnotesize\color{muted}#4}%
+}
+
+\newcommand{\projhead}[3]{%
+  \textbf{#1} {\footnotesize\color{muted}(#2)} \hfill {\footnotesize #3}%
+}
+
+\newcommand{\linkitem}[2]{\href{#1}{\color{accent}#2}}
+\newcommand{\sep}{\;\textperiodcentered\;}
+
+\begin{document}
+
+% ==================== HEADER ====================
+\noindent
+\begin{minipage}[c]{0.81\textwidth}
+  \raggedright
+  {\fontsize{18}{20}\selectfont\bfseries Md.\ Masudul Hasan Akib}\\[3pt]
+  {\small\color{muted}B.Sc.\ Candidate in Computer Science and Engineering \sep \href{https://metrouni.edu.bd/}{\color{muted}Metropolitan University}}\\[3pt]
+  {\footnotesize
+    Sylhet, Bangladesh \sep
+    \href{mailto:akibhasan011@gmail.com}{\color{ink}akibhasan011@gmail.com}\\[1.5pt]
+    \linkitem{https://github.com/ak1bhasan}{github.com/ak1bhasan} \sep
+    \linkitem{https://www.linkedin.com/in/ak1bhasan/}{linkedin.com/in/ak1bhasan}
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.16\textwidth}
+  \raggedleft
+  \setlength{\fboxsep}{0pt}%
+  \setlength{\fboxrule}{0.4pt}%
+  \fcolorbox{rulegray}{white}{\includegraphics[width=2.1cm]{akib-headshot.jpg}}%
+\end{minipage}
+
+\vspace{1pt}
+
+% ==================== EDUCATION ====================
+\section{Education}
+\entryhead{\href{https://metrouni.edu.bd/}{\color{ink}Metropolitan University}}{Sylhet, Bangladesh}{B.Sc.\ in Computer Science and Engineering}{Jul 2023 -- Jul 2027 (expected)}
+
+\vspace{2.5pt}
+\entryhead{\href{https://www.scholarshomesylhet.edu.bd/}{\color{ink}Scholarshome, Shahi Eidgah}}{Sylhet, Bangladesh}{Higher Secondary Certificate (HSC)}{2020 -- 2022}
+
+\vspace{2.5pt}
+\entryhead{Habiganj Govt.\ High School}{Habiganj, Bangladesh}{Secondary School Certificate (SSC)}{2012 -- 2020}
+
+% ==================== RESEARCH EXPERIENCE ====================
+\section{Research Experience}
+\entryhead{Undergraduate Research Assistant}{Aug 2026 -- Present}{DeepNet Lab}{Sylhet, Bangladesh}
+\begin{itemize}
+  \item Assist with machine learning and deep learning research in experimental design, model evaluation, and computer vision.
+  \item Ongoing study on wheat plant disease classification with convolutional neural networks, investigating whether models learn genuine visual lesion cues on leaves or rely on background shortcuts.
+\end{itemize}
+
+% ==================== SELECTED PROJECTS ====================
+\section{Selected Projects}
+
+\projhead{ZenFlow}{Next.js, TypeScript, Django REST Framework, PostgreSQL}{\linkitem{https://github.com/ak1bhasan/ZenFlow}{GitHub} \sep \linkitem{https://zenflowbd.vercel.app/}{Live}}
+\begin{itemize}
+  \item Built Django REST Framework backend features for a team student calendar, task list, and multi-currency expense tracker; collaborated on monthly category budgets, filtered ledgers, and spending charts.
+\end{itemize}
+
+\vspace{2pt}
+\projhead{CompileCraft}{C, Flex, Bison, Electron, TypeScript}{\linkitem{https://github.com/ak1bhasan/CompileCraft}{GitHub}}
+\begin{itemize}
+  \item Built an educational compiler for subsets of C, C++, and Java covering lexing, parsing, and three-address code generation, paired with an Electron editor to inspect syntax trees and step through a custom virtual machine.
+\end{itemize}
+
+\vspace{2pt}
+\projhead{Amazon Review Sentiment Analysis}{Python, TensorFlow, Keras, scikit-learn}{\linkitem{https://github.com/ak1bhasan/amazon-review-sentiment-analysis}{GitHub}}
+\begin{itemize}
+  \item Benchmarked Simple RNN, LSTM, and GRU on 50,000 Amazon reviews using validation splits and held-out testing; sequence padding masking raised accuracy to 90.18\% (GRU), ahead of LSTM (88.86\%) and RNN (81.56\%).
+\end{itemize}
+
+\vspace{2pt}
+\projhead{AI Study Assistant \& AI Code Debugger}{Python, Streamlit, Gemini API, gTTS, Pillow}{\linkitem{https://github.com/ak1bhasan/AI_Study_Assistant}{Study} \sep \linkitem{https://github.com/ak1bhasan/AI_Code_Debugger_App}{Debugger}}
+\begin{itemize}
+  \item Built two Streamlit tools using the Gemini API: one converting course photos into structured notes, quizzes, and spoken audio (\linkitem{https://ai-studyassistant.streamlit.app/}{Live}), and another reading error screenshots for step-by-step hints or fixes (\linkitem{https://aidebug.streamlit.app/}{Live}).
+\end{itemize}
+
+\vspace{2pt}
+\projhead{ShopNow \& Movie Recommender System}{Python, Flask, MySQL, SQLAlchemy, scikit-learn, NLTK}{\linkitem{https://github.com/ak1bhasan/ShopNow}{ShopNow} \sep \linkitem{https://github.com/ak1bhasan/Movie-Recommender-System}{Movies}}
+\begin{itemize}
+  \item Built a Flask storefront with customer/admin roles, persistent carts, simulated checkout, and inventory tracking, alongside a cosine-similarity movie recommender deployed on Streamlit.
+\end{itemize}
+
+\vspace{2pt}
+\projhead{Algorithm \& 0/1 Knapsack Visualizers}{Java, Swing, AWT, C++}{\linkitem{https://github.com/ak1bhasan/Algorithm-Visualizer}{Algorithms} \sep \linkitem{https://github.com/ak1bhasan/0-1_Knapsack_Visualizer}{Knapsack}}
+\begin{itemize}
+  \item Co-authored a Java desktop app animating sorting and searching step by step, and a C++ dynamic programming visualizer that prints the complete DP table and traces item choices.
+\end{itemize}
+
+% ==================== TECHNICAL SKILLS ====================
+\section{Technical Skills}
+{\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{Languages:} & Python, C, C++, Java, TypeScript, SQL \\[0.8pt]
+  \textbf{ML \& AI:} & PyTorch, torchvision, TensorFlow, Keras, scikit-learn, NLTK, spaCy, Gemini API \\[0.8pt]
+  \textbf{Data \& Scientific:} & NumPy, Pandas, Matplotlib, Seaborn, Jupyter \\[0.8pt]
+  \textbf{Web \& Desktop:} & React, Next.js, Django REST Framework, Flask, Streamlit, Electron \\[0.8pt]
+  \textbf{Databases \& Tools:} & PostgreSQL, MySQL, SQLAlchemy, Git, GitHub, Vite, Flex, Bison, Colab, Kaggle
+\end{tabularx}
+}
+
+% ==================== COMPETITIVE PROGRAMMING ====================
+\section{Competitive Programming}
+\begin{itemize}
+  \item Regular problem solver in C++ on \linkitem{https://codeforces.com/profile/ak1b_hasan}{Codeforces} (\texttt{ak1b\_hasan}), \linkitem{https://atcoder.jp/users/akib_hasannnn}{AtCoder} (\texttt{akib\_hasannnn}), \linkitem{https://www.codechef.com/users/jax_teller}{CodeChef} (\texttt{jax\_teller}), and \linkitem{https://leetcode.com/u/ak1b_hasan/}{LeetCode} (\texttt{ak1b\_hasan}). Competed in IMUPC (Jun 2025); archive: \linkitem{https://github.com/ak1bhasan/Codeforces_Contest}{Codeforces\_Contest}.
+\end{itemize}
+
+% ==================== HONORS, WORKSHOPS & ACTIVITIES ====================
+\section{Honors, Workshops \& Activities}
+\begin{itemize}
+  \item \textbf{Metropolitan University Inter-University AI Builders Hackathon 2026} (Dec 2026): Team Insomiacs selected among top 50 of 270+ teams.
+  \item \textbf{Vice Chancellor's Scholarship} (May 2026): Awarded by Metropolitan University for academic performance.
+  \item \textbf{Research Methodology \& Academic Writing Workshops} (Nov 2025 -- Feb 2026): Completed three MURS sessions on research fundamentals, literature reviews, and graduate study pathways.
+  \item \textbf{MUDRU Certificate of Appreciation} (Oct 2025): Volunteered in flood relief and community support with Metropolitan University Disaster Response Unit.
+  \item \textbf{Technical Training:} DataCamp (Intermediate \& Intro Python, SQL) and bongoDev (DSA in C++/Python, Web Dev).
+\end{itemize}
+
+\end{document}

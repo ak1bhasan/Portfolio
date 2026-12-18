@@ -1,0 +1,17 @@
+.footer { background: var(--tint); }
+.footer .wrap {
+  border-top: 1px solid #bdcec4;
+  padding-block: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.signature { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; font-weight: 550; letter-spacing: -.025em; }
+.footer a { color: var(--forest); font-size: .875rem; }
+@media (max-width: 34rem) {
+  .signature { font-size: .8125rem; }
+  .signature img { width: 1.3rem; }
+  .footer .wrap { gap: .7rem; padding-block: .9rem; }
+  .footer a { font-size: .8125rem; white-space: nowrap; }
+}

@@ -1,0 +1,94 @@
+.about { padding-top: var(--section); }
+.bio p, .programming p {
+  line-height: 1.72;
+  letter-spacing: -.01em;
+  font-size: 1.0625rem;
+  max-width: 58ch;
+}
+.bio h2, .programming h2 { margin-bottom: 1.45rem; }
+.bio p + p { margin-top: 1rem; }
+.timeline { padding-top: .375rem; }
+.timeline article { padding-block: 1.35rem; }
+.timeline #experience { border-bottom: 1px solid var(--line); }
+.timeline #education { padding-bottom: 0; }
+.dates {
+  font-size: .875rem;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.timeline h4 { margin-top: .2rem; font-size: 1.19rem; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
+.institution { margin: .25rem 0 .45rem; font-weight: 530; color: var(--forest); }
+.institution a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.45rem; }
+.background-extras { margin-top: clamp(2.5rem, 4.25vw, 4rem); border-top: 1px solid var(--line); }
+.visible-block { border-bottom: 1px solid var(--line); padding-top: 1.75rem; }
+.visible-block h3.kicker { margin-bottom: 1rem; }
+.honors-block .events { padding-bottom: 1.25rem; }
+.background-detail { border-bottom: 1px solid var(--line); }
+.background-detail > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem .125rem 1.25rem 0;
+  gap: .75rem;
+  font-size: 1.25rem;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.03em;
+}
+.background-detail[open] > summary, .background-detail > summary:hover { color: var(--forest); }
+.background-detail > summary:focus-visible { outline-offset: 2px; border-radius: var(--radius); }
+.tool-list, .notebooks { display: grid; gap: 1.75rem 3rem; padding-block: .5rem 2rem; }
+.tool-list { grid-template-columns: repeat(2, 1fr); }
+.tool-list dt, .notebooks a { font-weight: 580; }
+.tool-list dd, .training, .workshops-list li { color: var(--body); }
+.notebooks { grid-template-columns: repeat(3, 1fr); }
+.notebooks a { display: inline-flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
+.notebooks .tech { margin-top: .4rem; }
+.notebook-intro { margin-top: .25rem; }
+.events, .training { padding-bottom: .875rem; }
+.events > li, .training li { display: grid; grid-template-columns: 22% 1fr; gap: 1.25rem; padding-block: 1.2rem; }
+.events h4 { font-size: 1.1rem; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
+.events > li + li, .training li + li { border-top: 1px solid var(--line); }
+.organizer { margin-block: .2rem .4rem; font-size: .9rem; color: var(--muted); }
+.workshops-list { margin-top: .75rem; padding-left: 1rem; border-left: 1px solid var(--line); }
+.workshops-list .dates { display: inline-block; width: 5rem; }
+.workshops-list li + li { margin-top: .45rem; }
+.training li { grid-template-columns: 22% 1fr auto; padding-block: .9rem; }
+.programming { padding-block: var(--section); align-items: center; }
+.programming .text-link { margin-top: 1rem; color: var(--forest); }
+.judges { border-top: 1px solid var(--line); }
+.judge {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+.judge-name { font-weight: 590; font-size: 1.125rem; letter-spacing: -.025em; transition: transform var(--ease); }
+.judge-note, .judge-handle { font-size: .875rem; color: var(--muted); }
+.judge-handle { text-align: right; color: var(--forest); text-decoration: underline; text-decoration-color: #8eafa5; text-underline-offset: .26em; }
+.judge:hover { color: var(--forest); border-color: currentColor; }
+.judge:hover .judge-name { transform: translateX(3px); }
+@media (max-width: 65rem) {
+  .judge { grid-template-columns: 1fr auto; gap: 0 .5rem; align-items: center; padding-block: .875rem; }
+  .judge-note { grid-column: 1; grid-row: 2; }
+  .judge-handle { grid-area: 1/2/3; }
+}
+@media (max-width: 49rem) {
+  .bio p, .programming p { font-size: 1rem; max-width: none; }
+  .programming h2 { max-width: 15ch; }
+  .notebooks { grid-template-columns: 1fr; gap: 1rem; }
+  .events > li { grid-template-columns: 1fr; gap: .4rem; }
+  .tool-list { gap: 1.25rem; }
+}
+@media (max-width: 36rem) {
+  .tool-list { grid-template-columns: 1fr; }
+  .background-detail > summary { font-size: 1.1rem; }
+  .training li { grid-template-columns: 1fr auto; gap: .25rem; }
+  .training li span:nth-child(2) { grid-area: 2/1/3/3; }
+  .training li span:last-child { font-size: .875rem; }
+  .workshops-list .dates { display: block; width: auto; }
+  .bio h2, .programming h2 { margin-bottom: 1rem; }
+}
