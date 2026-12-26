@@ -10,7 +10,7 @@ export function Experience() {
       <h3 className="kicker">Education &amp; Experience</h3>
       <div id="experience">
         {researchExperience.map((entry, index) => (
-          <article key={entry.organization} ref={revealRef} style={revealStyle(index * 60)}>
+          <article key={entry.organization} ref={revealRef} style={revealStyle(index * 75)}>
             <p className="dates">{entry.status}</p>
             <h4>{entry.role}</h4>
             <p className="institution">
@@ -43,7 +43,7 @@ export function Experience() {
           </article>
         ))}
       </div>
-      <article id="education" ref={revealRef} style={revealStyle(researchExperience.length * 60)}>
+      <article id="education" ref={revealRef} style={revealStyle(researchExperience.length * 75)}>
         <p className="dates">{education.status}</p>
         <h4>{education.degree}</h4>
         <p className="institution">

@@ -25,14 +25,17 @@ function sweepVisiblePending(): void {
     stopScrollFallback()
     return
   }
-  const cutoff = window.innerHeight + 48
+  const atBottom =
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+  const cutoff = window.innerHeight - 40
   for (const node of [...pendingNodes]) {
     if (!node.isConnected) {
       pendingNodes.delete(node)
       observer?.unobserve(node)
       continue
     }
-    if (node.getBoundingClientRect().top <= cutoff) {
+    const rect = node.getBoundingClientRect()
+    if (atBottom || rect.top <= cutoff || rect.bottom <= window.innerHeight) {
       revealNode(node)
     }
   }
@@ -68,15 +71,16 @@ function getObserver(): IntersectionObserver | null {
   }
   observer = new IntersectionObserver(
     entries => {
+      const cutoff = window.innerHeight - 40
       for (const entry of entries) {
-        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 48) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= cutoff) {
           revealNode(entry.target as HTMLElement)
         }
       }
     },
     {
       threshold: 0,
-      rootMargin: '0px 0px 48px 0px',
+      rootMargin: '0px 0px -40px 0px',
     },
   )
   return observer
@@ -84,12 +88,19 @@ function getObserver(): IntersectionObserver | null {
 
 /**
  * Callback ref that opts a mounted element into a once-only scroll-reveal
- * entrance (subtle fade + 10px upward glide) as it approaches the viewport.
- * Leaves elements immediately visible under reduced motion, above-the-fold,
+ * entrance (fade + 20px upward glide) when it enters the viewport.
+ * Leaves elements immediately visible under reduced motion, above the fold,
  * or if IntersectionObserver is unavailable, and sweeps on fast scroll.
  */
 export function revealRef(node: HTMLElement | null): void {
   if (!node || node.dataset.reveal) return
+
+  for (const existing of [...pendingNodes]) {
+    if (!existing.isConnected) {
+      pendingNodes.delete(existing)
+      observer?.unobserve(existing)
+    }
+  }
 
   if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
     node.dataset.reveal = 'visible'
@@ -97,7 +108,7 @@ export function revealRef(node: HTMLElement | null): void {
   }
 
   const rect = node.getBoundingClientRect()
-  if (rect.top <= window.innerHeight + 48) {
+  if (rect.top < window.innerHeight * 0.88) {
     node.dataset.reveal = 'visible'
     return
   }
@@ -128,6 +139,6 @@ export function clearRevealRef(node: HTMLElement | null): void {
 
 export function revealStyle(delayMs: number): CSSProperties | undefined {
   if (delayMs <= 0 || prefersReducedMotion()) return undefined
-  const clamped = Math.min(delayMs, 80)
+  const clamped = Math.min(delayMs, 240)
   return { '--reveal-delay': `${clamped}ms` } as CSSProperties
 }

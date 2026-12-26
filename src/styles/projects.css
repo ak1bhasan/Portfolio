@@ -236,6 +236,12 @@
   background: var(--surface);
   transition: border-color 180ms ease-out;
 }
+.study-text[data-reveal="visible"] {
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0ms),
+    border-color 180ms ease-out;
+}
 .study-text:hover {
   border-color: var(--line-strong);
 }

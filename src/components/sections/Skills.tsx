@@ -10,7 +10,7 @@ export function Skills() {
       <h3 className="kicker">Technical skills</h3>
       <dl className="tool-list">
         {skills.map(({ label, tools }, index) => (
-          <div key={label} ref={revealRef} style={revealStyle(index * 55)}>
+          <div key={label} ref={revealRef} style={revealStyle((index % 2) * 75)}>
             <dt>{label}</dt>
             <dd>{tools}</dd>
           </div>

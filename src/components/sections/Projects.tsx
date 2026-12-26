@@ -247,7 +247,7 @@ export function Projects() {
                 key={project.id}
                 project={project}
                 reverse={index % 2 === 1}
-                delayMs={index * 60}
+                delayMs={index * 80}
                 skipReveal={skipReveal}
                 itemRef={registerProjectItem(project.id)}
               />
@@ -270,7 +270,7 @@ export function Projects() {
                     else revealRef(node)
                     registerProjectItem(project.id)(node)
                   }}
-                  style={skipReveal ? undefined : revealStyle(index * 60)}
+                  style={skipReveal ? undefined : revealStyle((index % 2) * 80)}
                 >
                   {project.screenshot && <Gallery title={project.name} images={[project.screenshot]} />}
                   <p className="kicker">{project.label}</p>

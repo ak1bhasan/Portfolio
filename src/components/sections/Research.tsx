@@ -23,7 +23,7 @@ export function Research() {
         </header>
 
         <div className="research-lead">
-          <div className="research-copy" ref={revealRef} style={revealStyle(20)}>
+          <div className="research-copy" ref={revealRef} style={revealStyle(60)}>
             <p className="kicker research-status-kicker">
               <span className="research-status-dot" aria-hidden="true" />
               {research.eyebrow}
@@ -77,7 +77,7 @@ export function Research() {
             </div>
           </div>
 
-          <figure className="research-figure" ref={revealRef} style={revealStyle(40)}>
+          <figure className="research-figure" ref={revealRef} style={revealStyle(120)}>
             <Gallery title={research.title} images={[research.interpretability.diagram]} />
             <figcaption className="research-caption">
               Conceptual illustration of the ongoing study at DeepNet Lab. No experimental metrics are shown.

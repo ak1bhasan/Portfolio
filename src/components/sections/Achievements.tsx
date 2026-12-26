@@ -13,7 +13,7 @@ export function Achievements() {
         <h3 className="background-heading">Honors &amp; Achievements</h3>
         <ol className="events">
           {flagshipHonors.map((record, index) => (
-            <li key={record.id} ref={revealRef} style={revealStyle(index * 55)}>
+            <li key={record.id} ref={revealRef} style={revealStyle(index * 80)}>
               <div className="event-meta">
                 <p className="dates">{record.date}</p>
                 <span className="record-kind">{record.kind}</span>

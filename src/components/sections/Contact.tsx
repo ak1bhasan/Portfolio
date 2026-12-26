@@ -145,7 +145,7 @@ function MessageForm() {
   const showLongUrlFallback = validation.valid && draft.isUrlTooLong
 
   return (
-    <form className="contact-form" noValidate onSubmit={handleSubmit} ref={revealRef} style={revealStyle(70)}>
+    <form className="contact-form" noValidate onSubmit={handleSubmit} ref={revealRef} style={revealStyle(80)}>
       <div className="form-pair">
         <div className="form-field">
           <label htmlFor="contact-name">Name</label>

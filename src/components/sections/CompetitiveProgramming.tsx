@@ -17,7 +17,7 @@ export function CompetitiveProgramming() {
       </div>
       <ul className="judges">
         {cpPlatforms.map((platform, index) => (
-          <li key={platform.name} ref={revealRef} style={revealStyle(index * 55)}>
+          <li key={platform.name} ref={revealRef} style={revealStyle(index * 70)}>
             <External href={platform.url} className="judge">
               <span className="judge-name">{platform.name}</span>
               <span className="judge-note">{platform.note}</span>

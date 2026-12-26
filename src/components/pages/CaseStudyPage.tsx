@@ -96,7 +96,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           }
           aria-labelledby="screenshots-heading"
           ref={revealRef}
-          style={revealStyle(60)}
+          style={revealStyle(70)}
         >
           <div className="case-study-section-head">
             <h2 id="screenshots-heading">Screenshots</h2>
