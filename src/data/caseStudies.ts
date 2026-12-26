@@ -14,12 +14,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     projectType: 'Full-stack web application',
     role: 'Backend contributor (Django REST Framework)',
     overview:
-      'ZenFlow brings daily tasks, calendar scheduling, multi-currency expense tracking, monthly category budgets and scheduled reminders into a single web workspace. The application pairs a Next.js App Router frontend with a Django REST Framework API backed by PostgreSQL.',
+      'ZenFlow is a web app for tasks, calendars, multi-currency expense tracking, monthly budgets and scheduled reminders. It uses a Next.js App Router frontend, a Django REST Framework API and a PostgreSQL database.',
     metaDescription:
       'Case study of ZenFlow, a team productivity and multi-currency finance platform built with Next.js, TypeScript, Django REST Framework and PostgreSQL.',
     problem: [
-      'Students often split daily coursework deadlines, personal budgets and expense logs across separate apps that do not share context. Checking what is due today and whether monthly spending is within limit requires switching between disconnected tools.',
-      'ZenFlow was designed as one calm workspace where task deadlines, calendar events, reminders and budget alerts surface together on a single overview screen.',
+      'Students often split coursework deadlines, budgets and expense logs across separate apps. Checking what is due today and whether monthly spending is within budget means switching between tools that do not share data.',
+      'ZenFlow brings tasks, calendar events, reminders and budget alerts into one dashboard.',
     ],
     gallery: zenflowGallery,
     galleryTone: 'light',
@@ -27,8 +27,8 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         group: 'Productivity and scheduling',
         items: [
-          'Overview dashboard uniting open tasks, weekly completion curves, upcoming reminders and monthly budget status.',
-          'Task CRUD with priority tiers, categories, optional due times and time-aware overdue tracking.',
+          'Dashboard combining open tasks, weekly completion charts, upcoming reminders and monthly budget status.',
+          'Task management with priorities, categories, optional due times and overdue tracking.',
           'Interactive FullCalendar views (Month, Week, Day, List) with range-filtered events and drag-and-drop rescheduling.',
           'Keyboard-driven global search indexing tasks, calendar events, expenses and workspace settings.',
         ],
@@ -38,7 +38,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         items: [
           'Expense ledger with category, payment method, currency, date range and amount filters.',
           'Monthly spending limits with per-category allocations and configurable warning thresholds (50/75/90/100%).',
-          'Server-side analytics aggregation endpoint powering Recharts views by category, month, day and payment method.',
+          'Server-side analytics endpoint supplying Recharts views by category, month, day and payment method.',
           'Original-currency storage with client-side display conversion using cached exchange rates and built-in fallback rates.',
         ],
       },
@@ -53,7 +53,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     architecture: {
       summary:
-        'ZenFlow uses a decoupled client-server architecture. Browser traffic goes through Next.js App Router and its same-origin proxy handlers to a layered Django REST Framework API (`Views -> Serializers -> Services -> Models`) connected to PostgreSQL and Redis/Celery for background reminders.',
+        'ZenFlow separates its Next.js frontend from its Django REST Framework API. Browser requests pass through Next.js same-origin proxy handlers to the Django backend (`Views -> Serializers -> Services -> Models`), which uses PostgreSQL for storage and Redis with Celery for scheduled reminders.',
       diagram: [
         'Next.js App Router (React 19 / TypeScript)',
         '  └── Same-origin proxy (/api/*, /media/*)',
@@ -100,15 +100,15 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     contributions: {
       intro:
-        'ZenFlow was built collaboratively as a team project alongside a companion Flutter client. My work focused primarily on the Django REST Framework backend, authentication and reminder infrastructure, plus targeted frontend proxy and mobile UI fixes.',
+        'ZenFlow is a team project built alongside a companion Flutter client. I worked mainly on the Django REST Framework backend, authentication and reminder scheduling, along with proxy routing and mobile UI fixes.',
       teamScope: [
         'Overall product direction, Next.js UI design system, calendar/expense interfaces and companion Flutter mobile repository.',
         'Collaborative sprint reviews and feature integration across frontend and backend branches.',
       ],
       personal: [
         'Implemented the server-side analytics summary endpoint (`/api/analytics/summary/`) and integrated dashboard event range filtering and budget alerts.',
-        'Built scheduled reminder delivery and email notification workflows so due reminders dispatch reliably.',
-        'Hardened authentication, password recovery links, CSRF/CORS origin validation and same-origin proxy path routing for production deployments.',
+        'Built scheduled reminder delivery and email notification tasks using Celery Beat.',
+        'Updated authentication flows, password recovery links, CSRF/CORS origin checks and same-origin proxy routing for production deployments.',
         'Added task due-time support, backend health check probe, Docker Compose local stack, automated backend tests and the GitHub Actions PostgreSQL CI pipeline.',
         'Fixed targeted UI issues including mobile touch-target overlaps, insights chart legend wrapping and due-time input formatting.',
       ],
@@ -124,9 +124,9 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: 'Reliable reminder dispatch without blocking API requests',
         challenge:
-          'Due reminders needed to create in-app notifications and send emails on schedule without slowing down interactive user requests or silently dropping failures.',
+          'Due reminders needed to trigger in-app notifications and emails on schedule without blocking API requests.',
         solution:
-          'Moved reminder execution to a Celery Beat scheduled dispatcher with configurable intervals and email retry limits, paired with a health probe and dedicated backend tests.',
+          'Moved reminder execution to a Celery Beat schedule with configurable intervals, email retry limits, a health check endpoint and backend tests.',
       },
     ],
     decisions: [
@@ -143,7 +143,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: 'Cookie-based JWT sessions with CSRF protection',
         detail:
-          'Storing access and refresh tokens in `httpOnly`, `Secure` cookies prevents JavaScript token theft while refresh-token rotation and blacklisting limit session replay risk.',
+          'Storing access and refresh tokens in `httpOnly`, `Secure` cookies keeps them inaccessible to client-side JavaScript, and refresh-token rotation with blacklisting reduces the window for token reuse.',
       },
     ],
     limitations: [
@@ -167,12 +167,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     projectType: 'Systems software & desktop IDE',
     role: 'Sole author (compiler, VM and desktop IDE)',
     overview:
-      'CompileCraft is an educational compiler built in C11, Flex and Bison for bounded subsets of C, C++ and Java. Instead of wrapping `gcc`, `g++` or `javac`, it runs its own lexical analysis, LALR(1) parsing, shared AST construction, six-rule semantic analysis, Three-Address Code (TAC) generation and custom virtual machine inside an Electron and Monaco desktop IDE.',
+      'CompileCraft is an educational compiler built in C11, Flex and Bison for subsets of C, C++ and Java. Rather than wrapping `gcc`, `g++` or `javac`, it implements its own lexer, LALR(1) parser, shared AST, six-rule semantic analyzer, Three-Address Code (TAC) generator and virtual machine inside an Electron desktop IDE.',
     metaDescription:
       'Case study of CompileCraft, an educational C, C++ and Java compiler built with C, Flex, Bison, a custom TAC virtual machine and an Electron desktop IDE.',
     problem: [
-      'Standard production compilers treat compilation as a black box: students write code and see final output or opaque error messages without inspecting the intermediate tokens, syntax trees, scopes or IR instructions produced along the way.',
-      'CompileCraft was built for Compiler Construction coursework to make every stage observable side by side: from Flex token streams and AST structure to scoped symbol tables, linearized Three-Address Code and interactive execution.',
+      'Production compilers hide their intermediate stages, so students see only final output or error messages without seeing the tokens, syntax trees, scopes or IR generated along the way.',
+      'I built CompileCraft for a Compiler Construction course to display each stage side by side: Flex tokens, the AST, scoped symbol tables, Three-Address Code and program output.',
     ],
     gallery: compilecraftGallery,
     galleryTone: 'dark',
@@ -205,7 +205,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     architecture: {
       summary:
-        'CompileCraft cleanly separates its native C compiler and virtual machine binaries from the Electron/React desktop shell. Electron never compiles or interprets user code in JavaScript; it invokes `bin/compilecraft.exe` directly over a sandboxed IPC bridge and renders the emitted stage outputs.',
+        'CompileCraft uses separate C compiler and virtual machine binaries. The Electron interface runs `bin/compilecraft.exe` through an IPC bridge (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`) and displays the compiler output.',
       diagram: [
         'Source Code (.c / .cpp / .java)',
         '  -> Lexical Analysis (Flex)',
@@ -222,7 +222,7 @@ export const caseStudies: Record<string, CaseStudy> = {
             'React, TypeScript and Monaco Editor host managing editor tabs, workspace trees, theme settings and Tokens/AST/Symbol Table/TAC/Errors views.',
         },
         {
-          name: 'Hardened Electron host (`frontend/electron/`)',
+          name: 'Electron host (`frontend/electron/`)',
           detail:
             'Exposes a restricted `window.compilecraft` bridge (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`) and spawns `bin/compilecraft.exe` with `shell: false`.',
         },
@@ -259,7 +259,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         'Authored the Flex lexers, conflict-free Bison LALR(1) grammars and header/import validation rules for the C, C++ and Java subsets.',
         'Built the shared C11 AST representation, hash-table scoped Symbol Table, six-rule Semantic Analyzer and TAC IR generator.',
         'Implemented the custom TAC Virtual Machine with tagged runtime values, error traps, interactive stdin/stdout streaming and a 1,000,000-step guard.',
-        'Built the Electron, React, TypeScript and Monaco desktop IDE with workspace persistence, stage inspector panels and hardened IPC execution.',
+        'Built the Electron, React, TypeScript and Monaco desktop IDE with workspace persistence, stage inspector panels and sandboxed IPC execution.',
         'Added Python compiler/VM regression tests and 7 Electron CDP end-to-end test suites covering workspace management, diagnostics and interactive execution.',
       ],
     },
@@ -276,7 +276,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         challenge:
           'Running student programs with interactive input (`scanf`, `cin`, `Scanner`) from a desktop UI risks shell injection, deadlocks on waiting stdin or runaway infinite loops.',
         solution:
-          'Spawned `bin/compilecraft.exe` directly with `shell: false` behind a sandboxed `contextBridge` API, streaming `stdin`/`stdout`/`stderr` over IPC events with explicit Send EOF, Stop controls and a 1,000,000-step VM limit.',
+          'Spawned `bin/compilecraft.exe` directly with `shell: false` behind a `contextBridge` API, streaming `stdin`/`stdout`/`stderr` over IPC with Send EOF and Stop controls plus a 1,000,000-step VM cap.',
       },
     ],
     decisions: [
@@ -293,7 +293,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: 'Bounded educational subsets with explicit diagnostics',
         detail:
-          'Permitting common standard headers (`<stdio.h>`, `<iostream>`, `java.util.Scanner`) while rejecting unsupported headers, macros (`#define`) and unimplemented library calls keeps grammar conflicts at zero and error messages predictable.',
+          'Permitting common standard headers (`<stdio.h>`, `<iostream>`, `java.util.Scanner`) while rejecting unsupported headers, macros (`#define`) and unimplemented library calls keeps the Bison grammars free of shift/reduce and reduce/reduce conflicts and keeps diagnostics consistent.',
       },
     ],
     limitations: [

@@ -4,6 +4,8 @@ export interface Profile {
   email: string
   githubUrl: string
   linkedinUrl: string
+  facebookUrl: string
+  instagramUrl: string
   location: string
   resumeUrl: string
   resumeIsPlaceholder: boolean
@@ -139,23 +141,11 @@ export type ResearchStageStatus =
   | 'Initial experiments completed'
   | 'Initial evaluation completed'
   | 'Ongoing'
-  | 'Planned'
 
-export interface ResearchStage {
+export interface ResearchProgressStage {
   name: string
   status: ResearchStageStatus
-  phase: 'completed-initial' | 'ongoing' | 'planned'
-  summary: string
-}
-
-export interface ResearchArchitectureFamily {
-  name: string
-  role: string
-}
-
-export interface ResearchEvaluationCriterion {
-  name: string
-  purpose: string
+  phase: 'completed-initial' | 'ongoing'
 }
 
 export interface ResearchOutput {
@@ -184,28 +174,21 @@ export interface ResearchStudy {
   role: string
   domains: string[]
   homepageDescription: string
-  homepageSupporting: string
   metaDescription: string
   summary: string
-  motivation: string[]
-  questions: string[]
-  methodologyIntro: string
-  methodologyStages: ResearchStage[]
-  architecturesIntro: string
-  architectures: ResearchArchitectureFamily[]
-  fusionIntro: string
-  fusionPoints: { title: string; detail: string }[]
-  evaluationIntro: string
-  evaluationValidationNote: string
-  evaluationCriteria: ResearchEvaluationCriterion[]
-  interpretability: {
-    summary: string[]
-    diagram: ProjectScreenshot
-  }
+  motivation: string
   contributionsIntro: string
   contributions: string[]
+  questions: string[]
+  architecturesSummary: string
+  fusionSummary: string
+  evaluationSummary: string
+  evaluationCriteria: string[]
+  interpretability: {
+    summary: string
+    diagram: ProjectScreenshot
+  }
+  progressStages: ResearchProgressStage[]
   statusDisclosure: string
-  currentActivities: string[]
-  futureObjectives: string[]
   outputs: ResearchOutput[]
 }

@@ -10,7 +10,7 @@ export function Achievements() {
   return (
     <div id="achievements">
       <div className="visible-block honors-block">
-        <h3 className="kicker">Honors &amp; Achievements</h3>
+        <h3 className="background-heading">Honors &amp; Achievements</h3>
         <ol className="events">
           {flagshipHonors.map((record, index) => (
             <li key={record.id} ref={revealRef} style={revealStyle(index * 55)}>

@@ -11,7 +11,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'software',
     label: 'Web application · Team project',
     description:
-      'A student productivity platform combining task management, calendars, budgets and expense tracking. I contributed to backend development using Django REST Framework.',
+      'A team project for managing student tasks, calendars, budgets and expenses. I worked on the backend API, building the analytics endpoint, scheduled reminders, authentication flows and automated tests.',
     technologies: ['Next.js', 'TypeScript', 'Django REST Framework', 'PostgreSQL'],
     githubUrl: 'https://github.com/ak1bhasan/ZenFlow',
     liveDemoUrl: 'https://zenflowbd.vercel.app/',
@@ -59,7 +59,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'software',
     label: 'Compiler design · Individual project',
     description:
-      'An educational compiler for subsets of C, C++ and Java, featuring syntax tree visualization and step-by-step execution on a custom virtual machine.',
+      'An educational compiler for subsets of C, C++ and Java. It displays tokens, syntax trees and three-address code, and runs compiled programs on a custom virtual machine.',
     technologies: ['C', 'Flex', 'Bison', 'Electron', 'TypeScript'],
     githubUrl: 'https://github.com/ak1bhasan/CompileCraft',
     caseStudySlug: 'compilecraft',
@@ -102,7 +102,7 @@ export const additionalProjects: Project[] = [
     label: 'Deep learning · Individual project',
     resultHighlight: '90.18% test accuracy (GRU) · LSTM 88.86% · Simple RNN 81.56%',
     description:
-      'Compared three recurrent neural network architectures on 50,000 Amazon reviews. GRU achieved the highest test accuracy of 90.18%.',
+      'Compared Simple RNN, LSTM and GRU architectures for sentiment classification on 50,000 Amazon reviews, using a held-out test set for evaluation.',
     technologies: ['Python', 'TensorFlow', 'Keras', 'scikit-learn'],
     githubUrl: 'https://github.com/ak1bhasan/amazon-review-sentiment-analysis',
     screenshot: {

@@ -94,7 +94,7 @@
   margin-bottom: 1.5rem;
 }
 .case-study-section h2 {
-  margin-top: .45rem;
+  margin-top: 0;
   font-size: clamp(1.9rem, 2.8vw, 2.5rem);
   line-height: 1.08;
 }

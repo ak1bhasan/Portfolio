@@ -3,16 +3,30 @@
   border-top: 1px solid var(--line);
   padding-block: 1.25rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: .75rem 1rem;
 }
 .signature { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; font-weight: 550; letter-spacing: -.025em; }
 .signature svg { width: 1.6rem; height: 1.6rem; flex-shrink: 0; }
+.footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+}
 .footer a { color: var(--forest); font-size: .875rem; }
+.footer .social-icon-link { color: var(--body); }
+.footer .social-icon-link:hover,
+.footer .social-icon-link:focus-visible {
+  color: var(--forest);
+  background: var(--tint-strong);
+}
 @media (max-width: 34rem) {
   .signature { font-size: .8125rem; }
   .signature svg { width: 1.3rem; height: 1.3rem; }
   .footer .wrap { gap: .7rem; padding-block: .9rem; }
+  .footer-actions { width: 100%; justify-content: space-between; }
   .footer a { font-size: .8125rem; white-space: nowrap; }
 }

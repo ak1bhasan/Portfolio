@@ -99,8 +99,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           style={revealStyle(60)}
         >
           <div className="case-study-section-head">
-            <p className="kicker">Visual walkthrough</p>
-            <h2 id="screenshots-heading">Application screenshots</h2>
+            <h2 id="screenshots-heading">Screenshots</h2>
           </div>
           <Gallery title={study.name} images={study.gallery} />
         </section>
@@ -108,8 +107,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <section className="case-study-section" aria-labelledby="problem-heading" ref={revealRef}>
           <div className="case-study-two-col">
             <div>
-              <p className="kicker">Context</p>
-              <h2 id="problem-heading">Problem and motivation</h2>
+              <h2 id="problem-heading">Motivation</h2>
             </div>
             <div className="case-study-prose">
               {study.problem.map(paragraph => (
@@ -121,8 +119,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
         <section className="case-study-section" aria-labelledby="features-heading" ref={revealRef}>
           <div className="case-study-section-head">
-            <p className="kicker">Capabilities</p>
-            <h2 id="features-heading">Key features</h2>
+            <h2 id="features-heading">Features</h2>
           </div>
           <div className="case-study-feature-grid">
             {study.keyFeatures.map(group => (
@@ -140,8 +137,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
         <section className="case-study-section" aria-labelledby="architecture-heading" ref={revealRef}>
           <div className="case-study-section-head">
-            <p className="kicker">System design</p>
-            <h2 id="architecture-heading">System architecture</h2>
+            <h2 id="architecture-heading">Architecture</h2>
           </div>
           <p className="case-study-lead-text">{renderInlineCode(study.architecture.summary)}</p>
           <pre className="architecture-diagram" aria-label={study.name + ' architecture flow'}>
@@ -160,7 +156,6 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <section className="case-study-section" aria-labelledby="stack-heading" ref={revealRef}>
           <div className="case-study-two-col">
             <div>
-              <p className="kicker">Implementation</p>
               <h2 id="stack-heading">Technology stack</h2>
             </div>
             <dl className="case-study-stack">
@@ -176,8 +171,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
         <section className="case-study-section" aria-labelledby="contributions-heading" ref={revealRef}>
           <div className="case-study-section-head">
-            <p className="kicker">Ownership</p>
-            <h2 id="contributions-heading">My individual contributions</h2>
+            <h2 id="contributions-heading">My contributions</h2>
           </div>
           <p className="case-study-lead-text">{renderInlineCode(study.contributions.intro)}</p>
           <div className={study.contributions.teamScope ? 'case-study-split' : 'case-study-single-card'}>
@@ -204,8 +198,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
         <section className="case-study-section" aria-labelledby="challenges-heading" ref={revealRef}>
           <div className="case-study-section-head">
-            <p className="kicker">Problem solving</p>
-            <h2 id="challenges-heading">Technical challenges and solutions</h2>
+            <h2 id="challenges-heading">Technical challenges</h2>
           </div>
           <div className="case-study-split">
             {study.challenges.map(item => (
@@ -223,7 +216,6 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <section className="case-study-section" aria-labelledby="decisions-heading" ref={revealRef}>
           <div className="case-study-two-col">
             <div>
-              <p className="kicker">Trade-offs</p>
               <h2 id="decisions-heading">Engineering decisions</h2>
             </div>
             <div className="case-study-decisions">
@@ -239,8 +231,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
         <section className="case-study-section" aria-labelledby="limitations-heading" ref={revealRef}>
           <div className="case-study-section-head">
-            <p className="kicker">Scope &amp; next steps</p>
-            <h2 id="limitations-heading">Limitations and future improvements</h2>
+            <h2 id="limitations-heading">Limitations</h2>
           </div>
           <div className="case-study-split">
             <div className="case-study-card">

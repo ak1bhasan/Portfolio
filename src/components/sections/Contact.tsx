@@ -9,7 +9,7 @@ import {
   type ContactValidationErrors,
 } from '../../lib/contactValidation'
 import { revealRef, revealStyle } from '../../hooks/useReveal'
-import { Socials } from '../ui/Links'
+import { SecondarySocialIcons, Socials } from '../ui/Links'
 import '../../styles/contact.css'
 
 const mailto = 'mailto:' + profile.email
@@ -310,6 +310,8 @@ export function Contact() {
             >
               Resume
             </a>
+            <span className="contact-socials-divider" aria-hidden="true" />
+            <SecondarySocialIcons />
           </div>
         </div>
         <MessageForm />

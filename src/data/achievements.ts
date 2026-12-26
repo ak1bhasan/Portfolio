@@ -8,7 +8,7 @@ export const flagshipHonors: AchievementRecord[] = [
     title: 'Metropolitan University Inter-University AI Builders Hackathon 2026',
     organization: 'Team Insomiacs · Metropolitan University, Bangladesh',
     summary:
-      'Selected among 50 teams from more than 270 registered teams.',
+      'Selected among 50 of 270+ registered teams.',
   },
   {
     id: 'vc-scholarship-2026',
@@ -17,7 +17,7 @@ export const flagshipHonors: AchievementRecord[] = [
     title: "Vice Chancellor's Scholarship",
     organization: 'Metropolitan University, Bangladesh',
     summary:
-      'Awarded for academic performance in Computer Science and Engineering.',
+      'For academic performance in Computer Science and Engineering.',
   },
 ]
 
@@ -29,7 +29,7 @@ export const supportingActivities: AchievementRecord[] = [
     title: 'Research Methodology & Academic Writing Workshops',
     organization: 'Metropolitan University Research Society (MURS)',
     summary:
-      'Attended three workshops covering research methods, literature reviews and graduate study preparation.',
+      'Three sessions on research methods, literature reviews and graduate study preparation.',
     subItems: [
       {
         title: 'Research 360°: A Complete Guide for Students and Early Researchers',
@@ -61,7 +61,7 @@ export const supportingActivities: AchievementRecord[] = [
     title: 'Intra Metropolitan University Programming Contest (IMUPC)',
     organization: 'Metropolitan University, Bangladesh',
     summary:
-      'Participated in the university’s algorithmic programming contest.',
+      'Competed in the university algorithmic programming contest.',
   },
 ]
 

@@ -6,6 +6,8 @@ export const profile: Profile = {
   email: 'akibhasan011@gmail.com',
   githubUrl: 'https://github.com/ak1bhasan',
   linkedinUrl: 'https://www.linkedin.com/in/ak1bhasan/',
+  facebookUrl: 'https://www.facebook.com/ak1bhasan',
+  instagramUrl: 'https://www.instagram.com/akib___hasannn',
   location: 'Sylhet, Bangladesh',
   // Centralized Google Drive PDF sharing link for the Resume section.
   // Update resumeUrl here if you upload a new file to Google Drive.
